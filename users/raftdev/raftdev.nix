@@ -1,6 +1,10 @@
 { pkgs, inputs, config, ... }:
 
 {
+  imports = [
+    ./share.nix
+  ];
+
   users.users.raftdev = {
     isNormalUser = true;
     description = "RaftDev";

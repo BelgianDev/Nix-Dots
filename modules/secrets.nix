@@ -69,6 +69,24 @@ in {
         mode = "0600";
         path = "/home/raftdev/.ssh/id_ed25519";
       };
+
+      # NAS Share
+
+      nas-share-username = {
+        key = "share/nas/username";
+      };
+
+      nas-share-password = {
+        key = "share/nas/password";
+      };
+    };
+
+    templates."truenas-nas-share-credentials" = {
+      mode = "0400";
+      content = ''
+        username=${config.sops.placeholder.nas-share-username}
+        password=${config.sops.placeholder.nas-share-password}
+      '';
     };
   };
 }

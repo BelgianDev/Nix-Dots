@@ -47,6 +47,37 @@ in {
             ${pkgs.age}/bin/age -d $argv[1]
           '';
         };
+
+        copy-safe = {
+          description = "Safely copy files or directories to SMB with checksums, logging, and terminal detach";
+          body = ''
+            if test (count $argv) -lt 2
+                echo "Usage: copy-safe <source> <destination>"
+                return 1
+            end
+
+            set -l src (${pkgs.coreutils}/bin/realpath -m -- $argv[1])
+            set -l dst $argv[2]
+            set -l log_dir "$HOME/.rsync-progress"
+
+            if not test -d "$log_dir"
+                ${pkgs.coreutils}/bin/mkdir -p "$log_dir"
+            end
+
+            set -l safe_name (string replace -r -a '[^A-Za-z0-9._-]+' '_' -- "$src")
+            set -l safe_name (string trim -c '_' -- "$safe_name")
+            set -l log_file "$log_dir/copy-$safe_name.log"
+
+            ${pkgs.util-linux}/bin/setsid ${pkgs.rsync}/bin/rsync -rltc --info=progress2 --partial --no-inc-recursive \
+                "$src" "$dst" >>"$log_file" 2>&1 < /dev/null &
+
+            set -l job_pid $last_pid
+            echo "Started rsync in background (PID: $job_pid)"
+            echo "Progress log: $log_file"
+            echo "Press Ctrl+C to stop watching (transfer continues in background)..."
+            ${pkgs.coreutils}/bin/tail -f "$log_file"
+          '';
+        };
       };
 
       shellAliases = {
