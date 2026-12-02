@@ -63,6 +63,10 @@
         steam.enable = true;
         switch.enable = true;
       };
+
+      cad = {
+        kicad.enable = true;
+      };
     };
 
     service = {
