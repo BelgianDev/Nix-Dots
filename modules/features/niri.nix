@@ -2,11 +2,13 @@
 
   perSystem = { pkgs, lib, ... }: {
     packages.niri = inputs.wrapper-modules.wrappers.niri.wrap {
-      input = {
-        keyboard = {
-          xkb = {
-            layout = "be";
-            model = "pc104";
+      settings = {
+        input = {
+          keyboard = {
+            xkb = {
+              layout = "be";
+              model = "pc104";
+            };
           };
         };
 
