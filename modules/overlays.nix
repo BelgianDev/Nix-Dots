@@ -1,4 +1,4 @@
-{ inputs, ... }:
+{ inputs, pkgs, lib, ... }:
 
 let
   mkNixpkgsOverlay = { attrName, over, extraImportArgs ? { } }:
@@ -30,6 +30,8 @@ in
       inputs.niri.overlays.niri
     ];
   };
+
+  system.build.nixos-rebuild = lib.mkForce inputs.nixpkgs.legacyPackages.${pkgs.system}.nixos-rebuild-ng;
 
   nix = {
     settings.experimental-features = [ "nix-command" "flakes" ];
