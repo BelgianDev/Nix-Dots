@@ -3,6 +3,7 @@
   flake.nixosModules.vmConfiguration = { pkgs, lib, ... }: {
     imports = [
       self.nixosModules.vmHardware
+      self.nixosModules.niri
     ];
 
     nix.settings.experimental-features = [ "nix-command" "flakes" ];
