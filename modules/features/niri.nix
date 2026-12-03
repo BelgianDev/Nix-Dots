@@ -18,7 +18,7 @@
 
         binds = {
           "Mod+R".spawn-sh = lib.getExe pkgs.alacritty;
-          "Mod+Q".close-window = null;
+          "Mod+Q".close-window = _: {};
         };
       };
     };
