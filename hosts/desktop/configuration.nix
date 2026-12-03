@@ -45,6 +45,8 @@
     };
 
     app = {
+      virtualisation.boxes.enable = true;
+
       creation = {
         aseprite.enable = true;
         blockbench.enable = true;
