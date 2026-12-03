@@ -1,7 +1,0 @@
-keys:
-  - &universal age1c6apmavakuu44qjx0nrp3d86watkamnhekk04jaaj7wfarceycvsjqcrxg
-creation_rules:
-  - path_regex: secrets/secrets.yaml$
-    key_groups:
-    - age:
-      - *universal
