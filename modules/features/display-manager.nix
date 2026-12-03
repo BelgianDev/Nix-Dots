@@ -1,9 +1,8 @@
 { self, inputs, ...}: {
 
   flake.nixosModules.displayManager = { pkgs, lib, ... }: {
-    services.displayManager.sddm = {
+    services.displayManager.ly = {
       enable = true;
-      wayland.enable =  true;
     };
   };
 }
