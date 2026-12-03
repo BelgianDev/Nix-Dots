@@ -2,9 +2,9 @@
 
 let
   mkNixpkgsOverlay = { attrName, over, extraImportArgs ? { } }:
-    final: prev: {
+    _final: prev: {
       ${attrName} = import over ({
-        system = final.system;
+        system = prev.stdenv.hostPlatform.system;
         config.allowUnfree = true;
       } // extraImportArgs);
     };
@@ -14,24 +14,25 @@ let
     over = inputs.nixpkgs-unstable;
   };
 
-  local-overlay = final: _prev: {
+  local-overlay = final: prev: {
     local = import ../pkgs {
-      system = final.system;
+      system = prev.stdenv.hostPlatform.system;
       pkgs = final;
     };
   };
 in
-
 {
   nixpkgs = {
     config.allowUnfree = true;
-    overlays = [ nixos-unstable-overlay local-overlay inputs.niri.overlays.niri ];
+    overlays = [
+      nixos-unstable-overlay
+      local-overlay
+      inputs.niri.overlays.niri
+    ];
   };
 
   nix = {
-    extraOptions = ''
-      experimental-features = nix-command flakes
-    '';
+    settings.experimental-features = [ "nix-command" "flakes" ];
 
     registry = {
       stable.flake = inputs.nixpkgs;
