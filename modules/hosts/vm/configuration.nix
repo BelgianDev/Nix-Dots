@@ -4,6 +4,7 @@
     imports = [
       self.nixosModules.vmHardware
       self.nixosModules.niri
+      self.nixosModules.displayManager
     ];
 
     nix.settings.experimental-features = [ "nix-command" "flakes" ];
