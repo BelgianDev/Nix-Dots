@@ -1,27 +1,18 @@
 { self, inputs, ... }: {
 
-  flake.nixosModules.vmLaptopConfiguration = { pkgs, lib, ... }: {
+  flake.nixosModules.laptopConfiguration = { pkgs, lib, ... }: {
     imports = [
-      self.nixosModules.vmLaptopHardware
+      self.nixosModules.laptopHardware
       self.nixosModules.features
       self.nixosModules.users
     ];
 
     nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
-    module.boot.enable = false;
-
-    boot.loader = {
-      grub = {
-        enable = true;
-        device = "/dev/vda";
-        useOSProber = true;
-        fsIdentifier = "provided";
-      };
-    };
+    module.boot.enable = true;
 
     networking = {
-      hostName = "virtual";
+      hostName = "laptop";
       networkmanager.enable = true;
     };
 
