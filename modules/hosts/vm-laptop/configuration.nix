@@ -3,12 +3,12 @@
   flake.nixosModules.vmLaptopConfiguration = { pkgs, lib, ... }: {
     imports = [
       self.nixosModules.vmLaptopHardware
-      
-      self.nixosModules.niri
-      self.nixosModules.displayManager
+      self.nixosModules.features
     ];
 
     nix.settings.experimental-features = [ "nix-command" "flakes" ];
+
+    module.boot.enable = false;
 
     boot.loader = {
       grub = {

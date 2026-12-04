@@ -3,17 +3,13 @@
   flake.nixosModules.desktopConfiguration = { pkgs, lib, ... }: {
     imports = [
       self.nixosModules.desktopHardware
-
-      self.nixosModules.niri
-      self.nixosModules.displayManager
-      self.nixosModules.bootLoader
+      self.nixosModules.features
     ];
 
     nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
     module.boot = {
       enable = true;
-      dual-win = false;
     };
 
     networking = {

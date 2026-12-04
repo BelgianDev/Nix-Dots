@@ -3,11 +3,12 @@
   flake.nixosModules.vmConfiguration = { pkgs, lib, ... }: {
     imports = [
       self.nixosModules.vmHardware
-      self.nixosModules.niri
-      self.nixosModules.displayManager
+      self.nixosModules.features
     ];
 
     nix.settings.experimental-features = [ "nix-command" "flakes" ];
+
+    module.boot.enable = false;
 
     boot.loader = {
       grub = {
