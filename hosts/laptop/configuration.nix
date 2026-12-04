@@ -41,7 +41,7 @@
   # Apps
   module.app = {
     gaming.steam.enable = true;
-    virtualisation.boxes.enable = false;
+    virtualisation.boxes.enable = true;
 
     dev = {
       rust.enable = false;
