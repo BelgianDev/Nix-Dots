@@ -5,22 +5,19 @@
       enable = true;
       wayland.enable = true;
 
-      theme = "pixie";
+      theme = "sddm-astronaut-theme";
       package = pkgs.kdePackages.sddm;
-
-      extraPackages = with pkgs.kdePackages; [
-        qtsvg
-        qtdeclarative
-        qt5compat
-      ];
     };
 
     environment.systemPackages = [
-      (inputs.pixie-sddm.packages.${pkgs.stdenv.hostPlatform.system}.pixie-sddm.override {
-        background = ./../../assets/pixel-galaxy.jpg;
-        avatar = ./../../assets/avatar.jpg;
-        autoColor = true;
-        fontFamily = "JetBrains Mono";
+      (pkgs.sddm-astronaut.override {
+        embeddedTheme = "pixel_sakura";
+      }).overrideAttrs (oldAttrs: {
+        installPhase = oldAttrs.installPhase + ''
+          chmod u+w $out/share/sddm/themes/sddm-astronaut-theme/Backgrounds/
+          cp ${./../../assets/pixel-galaxy.png} \
+            $out/share/sddm/themes/sddm-astronaut-theme/Backgrounds/background.png
+        '';
       })
     ];
   };
