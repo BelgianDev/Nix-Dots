@@ -5,6 +5,7 @@
       enable = true;
       wayland.enable = true;
 
+      theme = "pixie";
       package = pkgs.kdePackages.sddm;
 
       extraPackages = with pkgs.kdePackages; [
