@@ -8,8 +8,8 @@
     wrapper-modules.url = "github:BirdeeHub/nix-wrapper-modules";
 
     # Software
-    qylock = {
-      url = "github:Darkkal44/qylock";
+    pixie-sddm = {
+      url = "github:xCaptaiN09/pixie-sddm";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 

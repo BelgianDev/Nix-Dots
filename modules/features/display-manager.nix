@@ -1,18 +1,26 @@
 { self, inputs, ...}: {
 
   flake.nixosModules.displayManager = { pkgs, lib, ... }: {
-    imports = [
-      inputs.qylock.nixosModules.default
-    ];
-
     services.displayManager.sddm = {
       enable = true;
       wayland.enable = true;
+
+      package = pkgs.kdePackages.sddm;
+
+      extraPackages = with pkgs.kdePackages; [
+        qtsvg
+        qtdeclarative
+        qt5compat
+      ];
     };
 
-    programs.qylock = {
-      enable = true;
-      theme = "field";
-    };
+    environment.systemPackages = [
+      inputs.pixie-sddm.packages.${pkgs.stdenv.hostPlatform.system}.pixie-sddm.override {
+        background = ./../../assets/pixel-galaxy.png;
+        avatar = ./../../assets/avatar.png;
+        autoColor = true;
+        fontFamily = "JetBrains Mono";
+      }
+    ];
   };
 }
