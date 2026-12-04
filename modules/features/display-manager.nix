@@ -17,7 +17,7 @@
 
     environment.systemPackages = [
       (inputs.pixie-sddm.packages.${pkgs.stdenv.hostPlatform.system}.pixie-sddm.override {
-        background = ./../../assets/pixel-galaxy.png;
+        background = ./../../assets/pixel-galaxy.jpg;
         avatar = ./../../assets/avatar.jpg;
         autoColor = true;
         fontFamily = "JetBrains Mono";
