@@ -20,6 +20,8 @@
         status is-interactive; and begin
           set fish_greeting
 
+          ${lib.getExe pkgs.pfetch-rs}
+
           ${lib.getExe pkgs.zoxide} init fish | source
           ${lib.getExe pkgs.atuin} init fish | source
         end     
