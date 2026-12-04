@@ -23,6 +23,9 @@
             canTouchEfiVariables = true;
             efiSysMountPoint = "/boot";
           };
+
+          systemd-boot.enable = false;
+          grub.enable = false;
         };
       };
     };
