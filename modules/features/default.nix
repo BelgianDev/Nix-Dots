@@ -6,6 +6,7 @@
       self.nixosModules.displayManager
       self.nixosModules.niri
       self.nixosModules.shell
+      self.nixosModules.theme
     ];
 
     time.timeZone = "Europe/Brussels";
