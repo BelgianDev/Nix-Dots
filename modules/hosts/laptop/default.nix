@@ -1,8 +1,8 @@
 { self, inputs, ...}: {
 
-  flake.nixosConfigurations.vmLaptop = inputs.nixpkgs.lib.nixosSystem {
+  flake.nixosConfigurations.laptop = inputs.nixpkgs.lib.nixosSystem {
     modules = [
-      self.nixosModules.vmLaptopConfiguration
+      self.nixosModules.laptopConfiguration
     ];
   };
 
