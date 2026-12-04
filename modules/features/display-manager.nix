@@ -6,7 +6,7 @@
     sddm-astronaut = (pkgs.sddm-astronaut.override {
       embeddedTheme = "pixel_sakura_static";
       themeConfig = {
-        HeaderTextColor = "#db00ac";
+        HeaderTextColor = "#ffffff";
         Background = "Backgrounds/bg.png";
       };
     }).overrideAttrs (oldAttrs: {
