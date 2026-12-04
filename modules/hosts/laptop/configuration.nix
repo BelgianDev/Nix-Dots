@@ -9,7 +9,7 @@
 
     nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
-    module.boot.enable = true;
+    module.boot.enableS = true;
 
     networking = {
       hostName = "laptop";

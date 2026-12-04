@@ -1,4 +1,4 @@
-{ self, inputs, ...}: {
+{ ... }: {
 
   flake.nixosModules.bootLoader = {lib, config, ... }: 
     with lib;
