@@ -15,12 +15,12 @@
     };
 
     environment.systemPackages = [
-      inputs.pixie-sddm.packages.${pkgs.stdenv.hostPlatform.system}.pixie-sddm.override {
+      (inputs.pixie-sddm.packages.${pkgs.stdenv.hostPlatform.system}.pixie-sddm.override {
         background = ./../../assets/pixel-galaxy.png;
         avatar = ./../../assets/avatar.png;
         autoColor = true;
         fontFamily = "JetBrains Mono";
-      }
+      })
     ];
   };
 }
