@@ -24,8 +24,10 @@
 
       theme = "sddm-astronaut-theme";
       package = pkgs.kdePackages.sddm;
+
+      extraPackages = with pkgs.kdePackages; [ qtmultimedia ];
     };
 
-    environment.systemPackages = [ sddm-astronaut ];
+    environment.systemPackages = [ sddm-astronaut];
   };
 }
