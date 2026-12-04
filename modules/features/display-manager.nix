@@ -4,7 +4,7 @@
     
   let 
     sddm-astronaut = (pkgs.sddm-astronaut.override {
-      embeddedTheme = "pixel_sakura";
+      embeddedTheme = "pixel_sakura_static";
       themeConfig = {
         HeaderTextColor = "#d5c4a1";
         Background = "Backgrounds/bg.png";
@@ -28,6 +28,6 @@
       extraPackages = with pkgs.kdePackages; [ qtmultimedia ];
     };
 
-    environment.systemPackages = [ sddm-astronaut];
+    environment.systemPackages = [ sddm-astronaut ];
   };
 }
