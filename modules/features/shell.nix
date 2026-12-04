@@ -1,10 +1,15 @@
 { self, inputs, ... }: {
 
-  flake.nixosModules.shell = { pkgs, lib, ... }: {
+  flake.nixosModules.shell = { pkgs, ... }: {
     programs.fish = {
       enable = true;
       package = self.packages.${pkgs.stdenv.hostPlatform.system}.fish;
     };
+
+    environment.systemPackages = with pkgs; [
+      atuin
+      zoxide
+    ];
   };
 
   perSystem = { pkgs, lib, ... }: {
