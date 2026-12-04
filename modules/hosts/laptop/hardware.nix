@@ -1,6 +1,6 @@
 { self, inputs, ... }: {
 
-  flake.nixosModules.vmLaptopHardware = { lib, modulesPath, config, ... }: {
+  flake.nixosModules.laptopHardware = { lib, modulesPath, config, ... }: {
     imports =
         [ (modulesPath + "/installer/scan/not-detected.nix")
         ];
