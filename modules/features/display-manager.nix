@@ -9,8 +9,10 @@
       themeConfig = {
         Background = "Backgrounds/bg.png";
     
-        TimeTextColor = stylixColors.base05;
-        DateTextColor = stylixColors.base04;
+        TimeTextColor = stylixColors.base04;
+        DateTextColor = stylixColors.base03;
+
+        SessionButtonTextColor = stylixColors.base01;
       };
     }).overrideAttrs (oldAttrs: {
       installPhase = oldAttrs.installPhase + ''
