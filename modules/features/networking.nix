@@ -54,22 +54,33 @@
 
         networkmanager = {
           enable = true;
-          ensureProfiles.profiles = {
+          ensureProfiles.profiles = optionalAttrs cfg.wireguard.enable {
             wg-router = mkIf (cfg.wireguard.enable) {
-              type = "wireguard";
-              interfaceName = "wg0";
+              connection = {
+                id = "wg-router";
+                type = "wireguard";
+                interface-name = "wg0";
+                autoconnect = true;
+              };
 
-              ip = cfg.wireguard.address;
-              privateKeyFile = config.sops.secrets.wireguard.path;
+              wireguard = {
+                private-key-file = config.sops.secrets.wireguard.path;
+              };
 
-              peers = [
-                {
-                  publicKey = "DP8MXft57B4QtA6H3A06aGEHBnCIPV6dRiBqX986OUY=";
-                  allowedIPs = [ "192.168.0.0/16" "10.10.2.0/24" ];
-                  endpoint = "vpn.raftdev.com:51821";
-                  persistentKeepalive = 25;
-                }
-              ];
+              "wireguard-peer.DP8MXft57B4QtA6H3A06aGEHBnCIPV6dRiBqX986OUY=" = {
+                endpoint = "vpn.raftdev.com:51821";
+                allowed-ips = "192.168.0.0/16,10.10.2.0/24";
+                persistent-keepalive = 25;
+              };
+
+              ipv4 = {
+                method = "manual";
+                address1 = cfg.wireguard.address;
+              };
+
+              ipv6 = {
+                method = "disabled";
+              };
             };
           };
         };
