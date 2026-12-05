@@ -16,7 +16,7 @@
     }).overrideAttrs (oldAttrs: {
       installPhase = oldAttrs.installPhase + ''
         chmod u+w $out/share/sddm/themes/sddm-astronaut-theme/Backgrounds/
-        cp ${config.stylix.image} \
+        cp ${./../../assets/lock.png} \
           $out/share/sddm/themes/sddm-astronaut-theme/Backgrounds/bg.png
       '';
     });
