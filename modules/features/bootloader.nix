@@ -11,21 +11,34 @@
       };
 
       config = mkIf cfg.enable {
-        boot.loader = {
-          limine = {
-            enable = true;  
-            style.interface = {
-              branding = "NixOS - ${config.networking.hostName}";
+        boot = {
+          plymouth = {
+            enable = true;
+          };
+
+          consoleLogLevel = 3;
+          kernelParams = [
+            "quiet"
+            "rd.udev.log_level=3"
+            "rd.systemd.show_status=auto"
+          ];
+          
+          loader = {
+            limine = {
+              enable = true;  
+              style.interface = {
+                branding = "NixOS - ${config.networking.hostName}";
+              };
             };
-          };
 
-          efi = {
-            canTouchEfiVariables = true;
-            efiSysMountPoint = "/boot";
-          };
+            efi = {
+              canTouchEfiVariables = true;
+              efiSysMountPoint = "/boot";
+            };
 
-          systemd-boot.enable = false;
-          grub.enable = false;
+            systemd-boot.enable = false;
+            grub.enable = false;
+          };
         };
       };
     };
