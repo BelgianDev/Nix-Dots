@@ -19,16 +19,19 @@
         description = "System Hostname";
       };
 
-      wireguard = {
-        enable = mkOption {
-          type = types.bool;
-          default = config.module.secrets.wireguard != null;
-          description = "Whether to enable the WireGuard tunnel";
-        };
+      wireguard = mkOption {
+        description = "Wireguard tunnel confugration";
+        type = types.submodule {
+          enable = mkOption {
+            type = types.bool;
+            default = config.module.secrets.wireguard != null;
+            description = "Whether to enable the WireGuard tunnel";
+          };
 
-        address = mkOption {
-          type = types.nullOr types.str;
-          description = "IP of this machine on the VPN network (e.g., 10.100.0.2/24)";
+          address = mkOption {
+            type = types.nullOr types.str;
+            description = "IP of this machine on the VPN network (e.g., 10.100.0.2/24)";
+          };
         };
       };
     };
