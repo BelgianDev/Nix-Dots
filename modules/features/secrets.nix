@@ -21,7 +21,7 @@
 
       ssh-key = mkOption {
         type = types.nullOr types.str;
-        default = config.networking.hostName;
+        default = null;
         description = "Device SSH-key";
       };
     };

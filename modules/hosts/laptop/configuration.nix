@@ -7,7 +7,14 @@
       self.nixosModules.users
     ];
 
-    module.boot.enable = true;
+    module = {
+      boot.enable = true;
+      secrets = {
+        wireguard = "laptop";
+        ssh-key = "laptop";
+      };
+
+    };
 
     networking = {
       hostName = "laptop";
