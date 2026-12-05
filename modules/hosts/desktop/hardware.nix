@@ -1,9 +1,10 @@
 { self, inputs, ... }: {
 
   flake.nixosModules.desktopHardware = { lib, modulesPath, config, ... }: {
-    imports =
-      [ (modulesPath + "/installer/scan/not-detected.nix")
-      ];
+    imports = [ 
+      (modulesPath + "/installer/scan/not-detected.nix")
+      self.nixosModules.amdGPU
+    ];
 
     boot.initrd.availableKernelModules = [ "nvme" "xhci_pci" "ahci" "usbhid" "usb_storage" "sd_mod" ];
     boot.initrd.kernelModules = [ ];
