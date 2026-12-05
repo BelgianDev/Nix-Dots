@@ -1,11 +1,12 @@
 { self, ... }: {
 
-  flake.nixosModules.features = { ... }: {
+  flake.nixosModules.features = { config, lib, ... }: {
     imports = [
       self.nixosModules.bootLoader
       self.nixosModules.displayManager
       self.nixosModules.niri
       self.nixosModules.nix
+      self.nixosModules.secrets
       self.nixosModules.shell
       self.nixosModules.theme
     ];

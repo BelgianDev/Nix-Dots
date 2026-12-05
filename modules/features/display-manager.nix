@@ -3,7 +3,6 @@
   flake.nixosModules.displayManager = { pkgs, stylixColors, ... }: 
     
   let 
-    
     sddm-astronaut = (pkgs.sddm-astronaut.override {
       embeddedTheme = "japanese_aesthetic";
       themeConfig = {

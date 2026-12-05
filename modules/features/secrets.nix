@@ -1,0 +1,65 @@
+{ self, inputs, ...}: {
+
+  flake.nixosModules.secrets = { pkgs, lib, config, ... }: 
+
+  with lib;  
+    
+  let 
+    cfg = config.module.secrets;
+  in 
+  {
+    imports = [
+      inputs.sops.nixosModules.sops
+    ];
+
+    options.module.secrets = {
+      wireguard = mkOption {
+        type = types.nullOr types.str;
+        default = null;
+        description = "Wireguard key path";
+      };
+
+      ssh-key = mkOption {
+        type = types.nullOr types.str;
+        default = config.networking.hostName;
+        description = "Device SSH-key";
+      };
+    };
+
+    config = {
+      environment.systemPackages = with pkgs; [
+        sops
+      ];
+
+      sops = {
+        defaultSopsFile = ./../../secrets/secrets.yaml;
+        age.keyFile = "/home/raftdev/.config/sops/age/keys.txt";
+        
+        secrets = {
+          wireguard = mkIf (cfg.wireguard != null) {
+            key = "wireguard/${cfg.wireguard}";
+            owner = "root";
+            group = "root";
+            mode = "0600";
+          };
+
+          ssh-key = mkIf (cfg.ssh-key != null) {
+            key = "ssh/${cfg.ssh-key}";
+            owner = "raftdev";
+            mode = "0600";
+            path = "/home/raftdev/.ssh/id_ed25519";
+          };
+
+          # SMB Share
+          nas-share-username = {
+            key = "share/nas/username";
+          };
+
+          nas-share-password = {
+            key = "share/nas/password";
+          };
+        };
+      };
+    };
+  };
+}

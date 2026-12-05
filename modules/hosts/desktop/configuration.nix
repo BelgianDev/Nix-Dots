@@ -12,7 +12,7 @@
     };
 
     networking = {
-      hostName = "virtual";
+      hostName = "desktop";
       networkmanager.enable = true;
     };
 
