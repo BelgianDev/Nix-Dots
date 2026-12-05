@@ -4,6 +4,7 @@
     imports = [
       self.nixosModules.bootLoader
       self.nixosModules.displayManager
+      self.nixosModules.networking
       self.nixosModules.niri
       self.nixosModules.nix
       self.nixosModules.secrets

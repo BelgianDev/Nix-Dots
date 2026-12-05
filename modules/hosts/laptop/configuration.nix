@@ -9,16 +9,19 @@
 
     module = {
       boot.enable = true;
+      
       secrets = {
         wireguard = "laptop";
         ssh-key = "laptop";
       };
 
-    };
-
-    networking = {
-      hostName = "laptop";
-      networkmanager.enable = true;
+      networking = {
+        hostname = "laptop";
+        wireguard = {
+          enable = true;
+          ip = "10.10.2.3/32";
+        };
+      };
     };
 
     environment.systemPackages = with pkgs; [
