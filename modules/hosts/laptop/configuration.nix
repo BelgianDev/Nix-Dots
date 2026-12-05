@@ -7,8 +7,6 @@
       self.nixosModules.users
     ];
 
-    nix.settings.experimental-features = [ "nix-command" "flakes" ];
-
     module.boot.enable = true;
 
     networking = {

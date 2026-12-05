@@ -5,6 +5,7 @@
       self.nixosModules.bootLoader
       self.nixosModules.displayManager
       self.nixosModules.niri
+      self.nixosModules.nix
       self.nixosModules.shell
       self.nixosModules.theme
     ];
