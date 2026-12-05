@@ -12,7 +12,16 @@
         TimeTextColor = stylixColors.base04;
         DateTextColor = stylixColors.base03;
 
-        SystemButtonsIconColor = stylixColors.base01;
+        LoginFieldBackgroundColor = stylixColors.base00;
+        PasswordFieldBackgroundColor = stylixColors.base00;
+        LoginFieldTextColor = stylixColors.base04;
+        PasswordFieldTextColor = stylixColors.base04;
+        UserIconColor = stylixColors.base04;
+        PasswordIconColor = stylixColors.base04;
+
+        PlaceholderTextColor = stylixColors.base03;
+        WarningColor = stylixColors.base08;
+
         SessionButtonTextColor = stylixColors.base01;
       };
     }).overrideAttrs (oldAttrs: {
