@@ -52,6 +52,10 @@
           "9.9.9.9"
         ];
 
+        environment.systemPackages = with pkgs; [
+          wireguard-tools
+        ];
+
         networkmanager = {
           enable = true;
           ensureProfiles.profiles = optionalAttrs cfg.wireguard.enable {
