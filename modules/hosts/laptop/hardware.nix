@@ -4,7 +4,11 @@
     imports = [ 
       (modulesPath + "/installer/scan/not-detected.nix")
 
+      # Hardware modules
       self.nixosModules.amdGPU
+      self.nixosModules.firmware
+      self.nixosModules.power
+      self.nixosModules.ssd
     ];
 
     boot.initrd.availableKernelModules = [ "nvme" "xhci_pci_renesas" "xhci_pci" "usb_storage" "sd_mod" "rtsx_pci_sdmmc" ];
