@@ -19,7 +19,7 @@
         hostname = "laptop";
         wireguard = {
           enable = true;
-          ip = "10.10.2.3/32";
+          address = "10.10.2.3/32";
         };
       };
     };
