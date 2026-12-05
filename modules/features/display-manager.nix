@@ -13,6 +13,10 @@
         TimeTextColor = stylixColors.base04;
         DateTextColor = stylixColors.base03;
 
+        FormBackgroundColor = stylixColors.base00;
+        BackgroundColor = stylixColors.base00;
+        DimBackgroundColor = stylixColors.base00;
+
         LoginFieldBackgroundColor = stylixColors.base00;
         PasswordFieldBackgroundColor = stylixColors.base00;
         LoginFieldTextColor = stylixColors.base04;
@@ -20,10 +24,16 @@
         UserIconColor = stylixColors.base04;
         PasswordIconColor = stylixColors.base04;
 
+        LoginButtonTextColor = stylixColors.base04;
+        LoginButtonBackgroundColor = stylixColors.base00;
+        SystemButtonsIconsColor = stylixColors.base01;
+        SessionButtonTextColor = stylixColors.base01;
+        VirtualKeyboardButtonTextColor = stylixColors.base04;
+
         PlaceholderTextColor = stylixColors.base03;
         WarningColor = stylixColors.base08;
 
-        SessionButtonTextColor = stylixColors.base01;
+
       };
     }).overrideAttrs (oldAttrs: {
       installPhase = oldAttrs.installPhase + ''
