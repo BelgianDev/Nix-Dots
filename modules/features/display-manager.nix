@@ -8,6 +8,7 @@
       embeddedTheme = "japanese_aesthetic";
       themeConfig = {
         Background = "Backgrounds/bg.png";
+        HideLoginButton = "true";
     
         TimeTextColor = stylixColors.base04;
         DateTextColor = stylixColors.base03;
