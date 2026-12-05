@@ -1,6 +1,6 @@
 { self, inputs, ...}: {
 
-  flake.nixosModules.displayManager = { pkgs, lib, ... }: 
+  flake.nixosModules.displayManager = { pkgs, config, ... }: 
     
   let 
     sddm-astronaut = (pkgs.sddm-astronaut.override {
@@ -12,7 +12,7 @@
     }).overrideAttrs (oldAttrs: {
       installPhase = oldAttrs.installPhase + ''
         chmod u+w $out/share/sddm/themes/sddm-astronaut-theme/Backgrounds/
-        cp ${./../../assets/pixel-galaxy.png} \
+        cp ${config.stylix.image} \
           $out/share/sddm/themes/sddm-astronaut-theme/Backgrounds/bg.png
       '';
     });
