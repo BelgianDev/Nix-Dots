@@ -51,7 +51,7 @@
 
         networkmanager = {
           enable = true;
-          ensureProfiles = {
+          ensureProfiles.profiles = {
             wg-router = mkIf (cfg.wireguard.enable) {
               type = "wireguard";
               interfaceName = "wg0";
