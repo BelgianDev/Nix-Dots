@@ -33,7 +33,9 @@
         PlaceholderTextColor = stylixColors.base03;
         WarningColor = stylixColors.base08;
 
-
+        HighlightTextColor = stylixColors.base05;
+        HighlightBackgroundColor = stylixColors.base00;
+        HighlightBorderColor = "transparent";
       };
     }).overrideAttrs (oldAttrs: {
       installPhase = oldAttrs.installPhase + ''
