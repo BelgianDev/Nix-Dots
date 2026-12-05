@@ -6,6 +6,7 @@
 
       # Hardware modules
       self.nixosModules.amdGPU
+      self.nixosModules.fingerprint
       self.nixosModules.firmware
       self.nixosModules.power
       self.nixosModules.ssd
