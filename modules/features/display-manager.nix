@@ -8,8 +8,10 @@
       themeConfig = {
         FormBackgroundColor = "#ff0505";
         Background = "Backgrounds/bg.png";
+        
         FullBlur = "true";
-
+        BlurMax = "64";
+        Blur = "1.0";
       };
     }).overrideAttrs (oldAttrs: {
       installPhase = oldAttrs.installPhase + ''
