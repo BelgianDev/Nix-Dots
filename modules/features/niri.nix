@@ -12,7 +12,7 @@
       inherit pkgs;
 
       "config.kdl".content = ''
-        spawn-at-startup "${lib.getExe pkgs.vicinae}"
+        spawn-at-startup "${lib.getExe pkgs.vicinae}" "server"
         //spawn-at-startup "awww-daemon"
         //spawn-at-startup "noctalia"
 
