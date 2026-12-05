@@ -12,7 +12,7 @@
       inputs.sops.nixosModules.sops
     ];
 
-    options.module.secrets = {
+    options.module.networking = {
       hostname = mkOption {
         type = types.str;
         default = null;
