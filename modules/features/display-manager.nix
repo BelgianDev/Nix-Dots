@@ -1,12 +1,13 @@
 { self, inputs, ...}: {
 
-  flake.nixosModules.displayManager = { pkgs, config, ... }: 
+  flake.nixosModules.displayManager = { pkgs, stylixColors, ... }: 
     
   let 
+    
     sddm-astronaut = (pkgs.sddm-astronaut.override {
       embeddedTheme = "japanese_aesthetic";
       themeConfig = {
-        TimeTextColor = "#ff0505";
+        TimeTextColor = stylixColors.base05;
         Background = "Backgrounds/bg.png";
     
       };

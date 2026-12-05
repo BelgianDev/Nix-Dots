@@ -1,6 +1,6 @@
 { self, inputs, ... }: {
 
-  flake.nixosModules.theme = { pkgs, lib, ... }: {
+  flake.nixosModules.theme = { pkgs, config, ... }: {
     imports = [
       inputs.stylix.nixosModules.stylix
     ];
@@ -21,5 +21,7 @@
         size = 24;
       };
     };
+
+    _module.args.stylixColors = config.lib.stylix.colors.withHashtag;
   };
 }
