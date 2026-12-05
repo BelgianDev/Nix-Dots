@@ -6,9 +6,8 @@
     sddm-astronaut = (pkgs.sddm-astronaut.override {
       embeddedTheme = "japanese_aesthetic";
       themeConfig = {
-        FormBackgroundColor = "#ff0505";
+        TimeTextColor = "#ff0505";
         Background = "Backgrounds/bg.png";
-        
     
       };
     }).overrideAttrs (oldAttrs: {
