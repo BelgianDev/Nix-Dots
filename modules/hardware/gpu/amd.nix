@@ -5,6 +5,8 @@
       self.nixosModules.commonGPU
     ];
 
+    nixpkgs.config.rocmSupport = true;
+
     hardware.amdgpu = {
       initrd.enable = true; # Fixes a lot of flickering at boot time
       opencl.enable = true;
