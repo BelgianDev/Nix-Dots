@@ -13,6 +13,7 @@
 
       targets = {
         console.enable = false;
+        plymouth.enable = false;
       };
 
       cursor = {
