@@ -40,7 +40,6 @@
       networking = {
         hostName = cfg.hostname;
         domain = "home.arpa";
-        useDHCP = true;
         useNetworkd = false;
 
         nameservers = [
