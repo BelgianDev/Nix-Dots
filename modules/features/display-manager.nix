@@ -7,9 +7,10 @@
     sddm-astronaut = (pkgs.sddm-astronaut.override {
       embeddedTheme = "japanese_aesthetic";
       themeConfig = {
-        TimeTextColor = stylixColors.base05;
         Background = "Backgrounds/bg.png";
     
+        TimeTextColor = stylixColors.base05;
+        DateTextColor = stylixColors.base04;
       };
     }).overrideAttrs (oldAttrs: {
       installPhase = oldAttrs.installPhase + ''
