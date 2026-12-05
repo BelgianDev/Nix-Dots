@@ -1,6 +1,6 @@
 { ... }: {
 
-  flake.nixosModules.bootLoader = {lib, config, ... }: 
+  flake.nixosModules.bootLoader = {lib, config, pkgs, ... }: 
     with lib;
 
     let
@@ -14,6 +14,12 @@
         boot = {
           plymouth = {
             enable = true;
+            theme = "deus-ex";
+            themePackages = with pkgs; [
+              (adi1090x-plymouth-themes.override {
+                selected_themes = [ "deus-ex" ];
+              })
+            ];
           };
 
           consoleLogLevel = 3;
