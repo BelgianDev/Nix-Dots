@@ -12,6 +12,7 @@
         TimeTextColor = stylixColors.base04;
         DateTextColor = stylixColors.base03;
 
+        SystemButtonsIconColor = stylixColors.base01;
         SessionButtonTextColor = stylixColors.base01;
       };
     }).overrideAttrs (oldAttrs: {
