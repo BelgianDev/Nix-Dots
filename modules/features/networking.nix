@@ -1,12 +1,12 @@
-{ self, inputs, ...}: {
+{ self, inputs, ... }: {
 
-  flake.nixosModules.networking = { pkgs, lib, config, ... }: 
+  flake.nixosModules.networking = { pkgs, lib, config, ... }:
 
-  with lib;  
-    
-  let 
+  with lib;
+
+  let
     cfg = config.module.networking;
-  in 
+  in
   {
     imports = [
       inputs.sops.nixosModules.sops
@@ -14,7 +14,7 @@
 
     options.module.networking = {
       hostname = mkOption {
-        type = types.str;
+        type = types.nullOr types.str;
         default = null;
         description = "System Hostname";
       };
@@ -40,56 +40,83 @@
       };
     };
 
-    config = {
-
-      environment.systemPackages = with pkgs; [
-        wireguard-tools
-      ];
-
-      networking = {
-        hostName = cfg.hostname;
-        domain = "home.arpa";
-        useNetworkd = false;
-
-        nameservers = [
-          "1.1.1.1"
-          "1.0.0.1"
-          "9.9.9.9"
+    config = mkMerge [
+      {
+        environment.systemPackages = with pkgs; [
+          wireguard-tools
         ];
 
-        networkmanager = {
-          enable = true;
-          ensureProfiles.profiles = optionalAttrs cfg.wireguard.enable {
-            wg-router = mkIf (cfg.wireguard.enable) {
-              connection = {
-                id = "wg-router";
-                type = "wireguard";
-                interface-name = "wg0";
-                autoconnect = true;
-              };
+        networking = {
+          hostName = cfg.hostname;
+          domain = "home.arpa";
+          useNetworkd = false;
 
-              wireguard = {
-                private-key-file = config.sops.secrets.wireguard.path;
-              };
+          nameservers = [
+            "1.1.1.1"
+            "1.0.0.1"
+            "9.9.9.9"
+          ];
 
-              "wireguard-peer.DP8MXft57B4QtA6H3A06aGEHBnCIPV6dRiBqX986OUY=" = {
-                endpoint = "vpn.raftdev.com:51821";
-                allowed-ips = "192.168.0.0/16,10.10.2.0/24";
-                persistent-keepalive = 25;
-              };
+          networkmanager = {
+            enable = true;
+            ensureProfiles.profiles = optionalAttrs cfg.wireguard.enable {
+              wg-router = {
+                connection = {
+                  id = "wg-router";
+                  type = "wireguard";
+                  interface-name = "wg0";
+                  autoconnect = true;
+                };
 
-              ipv4 = {
-                method = "manual";
-                address1 = cfg.wireguard.address;
-              };
+                wireguard = {
+                  private-key-file = config.sops.secrets.wireguard.path;
+                };
 
-              ipv6 = {
-                method = "disabled";
+                "wireguard-peer.DP8MXft57B4QtA6H3A06aGEHBnCIPV6dRiBqX986OUY=" = {
+                  endpoint = "vpn.raftdev.com:51821";
+                  allowed-ips = "192.168.0.0/16,10.10.2.0/24";
+                  persistentKeepalive = 25;
+                };
+
+                ipv4 = {
+                  method = "manual";
+                  address1 = cfg.wireguard.address;
+                };
+
+                ipv6 = {
+                  method = "disabled";
+                };
               };
             };
           };
         };
-      };
-    };
+      }
+
+      (mkIf cfg.wireguard.enable {
+        assertions = [
+          {
+            assertion = cfg.wireguard.address != null;
+            message = "module.networking.wireguard.address must be set when module.networking.wireguard.enable is true.";
+          }
+        ];
+
+        systemd.services.wg-router-secret = {
+          description = "Set WireGuard private key on wg-router NetworkManager profile";
+          after = [ "sops-nix.service" "NetworkManager.service" ];
+          wants = [ "NetworkManager.service" ];
+          wantedBy = [ "multi-user.target" ];
+          serviceConfig = {
+            Type = "oneshot";
+            RemainAfterExit = true;
+          };
+          script = ''
+            key="$(${pkgs.coreutils}/bin/tr -d '[:space:]' < ${config.sops.secrets.wireguard.path})"
+            ${pkgs.networkmanager}/bin/nmcli connection modify wg-router \
+              wireguard.private-key "$key" \
+              wireguard.private-key-flags 0
+          '';
+        };
+      })
+    ];
   };
 }
