@@ -36,6 +36,15 @@
         age.keyFile = "/home/raftdev/.config/sops/age/keys.txt";
         
         secrets = {
+          # Users
+          raftdev-password = {
+            key = "user/raftdev/password-hash";
+            owner = "root";
+            group = "root";
+            mode = "0600";
+          };
+
+          # Wireguard
           wireguard = mkIf (cfg.wireguard != null) {
             key = "wireguard/${cfg.wireguard}";
             owner = "root";
@@ -43,6 +52,7 @@
             mode = "0600";
           };
 
+          # SSH
           ssh-key = mkIf (cfg.ssh-key != null) {
             key = "ssh/${cfg.ssh-key}";
             owner = "raftdev";
