@@ -41,6 +41,11 @@
     };
 
     config = {
+
+      environment.systemPackages = with pkgs; [
+        wireguard-tools
+      ];
+
       networking = {
         hostName = cfg.hostname;
         domain = "home.arpa";
@@ -50,10 +55,6 @@
           "1.1.1.1"
           "1.0.0.1"
           "9.9.9.9"
-        ];
-
-        environment.systemPackages = with pkgs; [
-          wireguard-tools
         ];
 
         networkmanager = {
