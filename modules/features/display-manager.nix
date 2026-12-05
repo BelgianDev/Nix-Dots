@@ -33,9 +33,19 @@
         PlaceholderTextColor = stylixColors.base03;
         WarningColor = stylixColors.base08;
 
+        DropdownTextColor = stylixColors.base04;
+        DropdownSelectedBackgroundColor = stylixColors.base01;
+        DropdownBackgroundColor = stylixColors.base00;
+
         HighlightTextColor = stylixColors.base05;
         HighlightBackgroundColor = stylixColors.base00;
         HighlightBorderColor = "transparent";
+
+        HoverUserIconColor = stylixColors.base04;
+        HoverPasswordIconColor = stylixColors.base04;
+        HoverSystemButtonsIconsColor = stylixColors.base04;
+        HoverSessionButtonTextColor = stylixColors.base04;
+        HoverVirtualKeyboardButtonTextColor = stylixColors.base04;
       };
     }).overrideAttrs (oldAttrs: {
       installPhase = oldAttrs.installPhase + ''
