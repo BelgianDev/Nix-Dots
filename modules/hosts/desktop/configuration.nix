@@ -4,6 +4,7 @@
     imports = [
       self.nixosModules.desktopHardware
       self.nixosModules.features
+      self.nixosModules.system
       self.nixosModules.users
     ];
 

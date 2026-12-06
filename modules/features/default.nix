@@ -2,38 +2,7 @@
 
   flake.nixosModules.features = { config, lib, ... }: {
     imports = [
-      self.nixosModules.bootLoader
-      self.nixosModules.displayManager
-      self.nixosModules.networking
       self.nixosModules.niri
-      self.nixosModules.nix
-      self.nixosModules.secrets
-      self.nixosModules.shell
-      self.nixosModules.theme
     ];
-
-    time.timeZone = "Europe/Brussels";
-
-    i18n = {
-      defaultLocale = "en_US.UTF-8";
-      extraLocaleSettings = {
-        LC_ADDRESS = "fr_BE.UTF-8";
-        LC_IDENTIFICATION = "fr_BE.UTF-8";
-        LC_MEASUREMENT = "fr_BE.UTF-8";
-        LC_MONETARY = "fr_BE.UTF-8";
-        LC_NAME = "fr_BE.UTF-8";
-        LC_NUMERIC = "fr_BE.UTF-8";
-        LC_PAPER = "fr_BE.UTF-8";
-        LC_TELEPHONE = "fr_BE.UTF-8";
-        LC_TIME = "fr_BE.UTF-8";
-      };
-    };
-
-    services.xserver.xkb = {
-      layout = "be";
-      variant = "";
-    };
-
-    console.keyMap = "be-latin1";
   };
 }
