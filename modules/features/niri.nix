@@ -7,8 +7,8 @@
     };
 
     environment.systemPackages = [
-      pkgs.writeShellScriptBin "wallpaper-init"
-        "${lib.getExe pkgs.swaybg} -i ${config.stylix.image} -m fill"
+      (pkgs.writeShellScriptBin "wallpaper-init"
+        "${lib.getExe pkgs.swaybg} -i ${config.stylix.image} -m fill")
     ];
   };
 
