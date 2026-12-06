@@ -25,6 +25,16 @@
       };
     };
 
+    home-manager.users.raftdev = {pkgs, ... }: {
+      imports = [
+        self.homeModules.raftdev
+      ];
+
+      module.apps = {
+        obsidian.enable = true;
+      };
+    };
+
     environment.systemPackages = with pkgs; [
       nano
       git
