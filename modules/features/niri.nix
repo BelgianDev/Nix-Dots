@@ -7,7 +7,6 @@
     };
 
     xdg.portal.config.niri = {
-      default = [ "gnome" ];
       "org.freedesktop.impl.portal.FileChooser" = [ "gtk" ];
       "org.freedesktop.impl.portal.Secret" = [ "gnome" ];
     };
