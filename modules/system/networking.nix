@@ -46,15 +46,14 @@
           wireguard-tools
         ];
 
-        dhcpcd.extraConfig = ''
-          nohook resolv.conf
-        '';
-
         networking = {
           hostName = cfg.hostname;
           domain = "home.arpa";
           useNetworkd = false;
 
+          dhcpcd.extraConfig = ''
+            nohook resolv.conf
+          '';
           nameservers = [
             "192.168.0.1"
             "1.1.1.1"
