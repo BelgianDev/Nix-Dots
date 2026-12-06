@@ -7,13 +7,22 @@
     };
   };
 
-  perSystem = { pkgs, lib, ... }: {
+  perSystem = { pkgs, lib, config, ... }: {
+    packages.wallpaper-init = pkgs.writeShellScriptBin "wallpaper-init" ''
+      #!${pkgs.runtimeShell}
+      set -e
+
+      ${lib.getExe pkgs.awww-daemon} &
+      sleep 0.5
+      ${lib.getExe pkgs.awww} img "${config.stylix.image}" --transition-type fade
+    '';
+
     packages.niri = inputs.wrapper-modules.wrappers.niri.wrap {
       inherit pkgs;
 
       "config.kdl".content = ''
         spawn-at-startup "${lib.getExe pkgs.vicinae}" "server"
-        //spawn-at-startup "awww-daemon"
+        spawn-at-startup "${lib.getExe self.packages.${pkgs.stdenv.hostPlatform.system}.wallpaper-init}"
         //spawn-at-startup "noctalia"
 
         prefer-no-csd
