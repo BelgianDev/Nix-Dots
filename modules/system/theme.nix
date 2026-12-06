@@ -7,6 +7,8 @@
 
     stylix = {
       enable = true;
+      enableReleaseChecks = false;
+
       base16Scheme = "${pkgs.base16-schemes}/share/themes/catppuccin-mocha.yaml";
       image = ./../../assets/pixel-galaxy.png;
       polarity = "dark";     
