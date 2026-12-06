@@ -5,7 +5,7 @@
       self.homeModules.obsidian
     ];
 
-    module.apps = {
+    module.app = {
       obsidian.enable = false;
     };
   };
