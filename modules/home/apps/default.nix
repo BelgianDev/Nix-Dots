@@ -8,5 +8,7 @@
     module.app = {
       obsidian.enable = mkDefault true;
     };
+
+    module.rclone.enable = mkDefault true; # TODO: Change sync method
   };
 }
