@@ -74,8 +74,8 @@
 
                 "wireguard-peer.DP8MXft57B4QtA6H3A06aGEHBnCIPV6dRiBqX986OUY=" = {
                   endpoint = "vpn.raftdev.com:51821";
-                  allowed-ips = "192.168.0.0/16,10.10.2.0/24";
-                  persistentKeepalive = 25;
+                  allowed-ips = "192.168.0.0/16;10.10.2.0/24;";
+                  persistent-keepalive = 25;
                 };
 
                 ipv4 = {
