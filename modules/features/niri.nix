@@ -5,12 +5,16 @@
       enable = true;
       package = self.packages.${pkgs.stdenv.hostPlatform.system}.niri;
     };
+
+    environment.systemPackages = with pkgs; [
+      awww
+    ];
   };
 
   perSystem = { pkgs, lib, config, ... }: {
     packages.niri = inputs.wrapper-modules.wrappers.niri.wrap {
       inherit pkgs;
-      
+
       "config.kdl".content = ''
         spawn-at-startup "${lib.getExe pkgs.vicinae}" "server"
         spawn-at-startup "${pkgs.awww}/bin/awww-daemon"
