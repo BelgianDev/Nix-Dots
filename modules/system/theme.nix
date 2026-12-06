@@ -24,14 +24,14 @@
         size = 24;
       };
 
-      stylix.opacity = {
+      opacity = {
         applications = 1.0;
         terminal = 0.7;
         desktop = 1.0;
         popups = 1.0;
       };
 
-      stylix.fonts = {
+      fonts = {
         sizes = {
           applications = 10;
           terminal = 10;
