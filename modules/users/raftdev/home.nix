@@ -1,5 +1,9 @@
-{ ... }: {
-  flake.homeModules.raftdev = { pkgs, config, ... }: {
+{ self, ... }: {
+  flake.homeModules.raftdev = { ... }: {
+    imports = [
+      self.homeModules.default
+    ];
+
     home = {
       homeDirectory = "/home/raftdev";
       stateVersion = "26.11";

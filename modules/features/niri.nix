@@ -6,7 +6,7 @@
       package = self.packages.${pkgs.stdenv.hostPlatform.system}.niri;
     };
 
-    environment.systemPackages = [
+    environment.systemPackages = [ # TODO: Change this to something more native instead of hijacking a script
       (pkgs.writeShellScriptBin "wallpaper-init"
         "${lib.getExe pkgs.swaybg} -i ${config.stylix.image} -m fill")
     ];
