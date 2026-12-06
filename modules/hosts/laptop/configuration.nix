@@ -25,7 +25,7 @@
       };
     };
 
-    home-manager.users.raftdev = {pkgs, ... }: {
+    home-manager.users.raftdev = { ... }: {
       imports = [
         self.homeModules.raftdev
       ];

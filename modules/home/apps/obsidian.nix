@@ -13,11 +13,6 @@
     config = mkIf cfg.enable {
       programs.obsidian = {
         enable = true;
-        defaultSettings = {
-          communityPlugins = {
-            enable = true;
-          };
-        };
       };
     };
   };
