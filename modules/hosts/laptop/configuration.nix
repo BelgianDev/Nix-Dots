@@ -31,16 +31,10 @@
       ];
 
       module.app = {
-        obsidian.enable = true;
+        # Declare which app should be active or not.
       };
     };
 
-    environment.systemPackages = with pkgs; [
-      nano
-      git
-    ];
-
-    services.openssh.enable = true;
     system.stateVersion = "26.11";
   };
 }

@@ -6,7 +6,7 @@
     ];
 
     module.app = {
-      obsidian.enable = mkDefault false;
+      obsidian.enable = mkDefault true;
     };
   };
 }
