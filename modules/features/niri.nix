@@ -1,6 +1,6 @@
 { self, inputs, ... }: {
 
-  flake.nixosModules.niri = { pkgs, lib, ... }: {
+  flake.nixosModules.niri = { pkgs, lib, config, ... }: {
     programs.niri = {
       enable = true;
       package = self.packages.${pkgs.stdenv.hostPlatform.system}.niri;
@@ -9,7 +9,7 @@
     environment.systemPackages = [
       (lib.getExe (
         pkgs.writeShellScriptBin "wallpaper-init"
-        "${lib.getExe pkgs.swaybg} -i ${self.wallpaper} -m fill"
+        "${lib.getExe pkgs.swaybg} -i ${config.stylix.image} -m fill"
       ))
     ];
   };
