@@ -12,9 +12,9 @@
       #!${pkgs.runtimeShell}
       set -e
 
-      ${lib.getExe pkgs.awww-daemon} &
+      ${pkgs.awww}/bin/awww-daemon &
       sleep 0.5
-      ${lib.getExe pkgs.awww} img "${config.stylix.image}" --transition-type fade
+      ${pkgs.awww}/bin/awww img "${config.stylix.image}" --transition-type fade
     '';
 
     packages.niri = inputs.wrapper-modules.wrappers.niri.wrap {
