@@ -5,9 +5,7 @@
       enableDefaultConfig = false;
       settings."*" = {
         addKeysToAgent = "yes";
-        setEnv = {
-          TERM = "xterm-256color";
-        };
+        setEnv = "TERM=xterm-256color";
       };
     };
   };
