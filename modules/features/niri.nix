@@ -6,11 +6,6 @@
       package = self.packages.${pkgs.stdenv.hostPlatform.system}.niri;
     };
 
-    xdg.portal.config.niri = {
-      "org.freedesktop.impl.portal.FileChooser" = [ "gtk" ];
-      "org.freedesktop.impl.portal.Secret" = [ "gnome" ];
-    };
-
     environment.systemPackages = [ # TODO: Change this to something more native instead of hijacking a script
       (pkgs.writeShellScriptBin "wallpaper-init"
         "${lib.getExe pkgs.swaybg} -i ${config.stylix.image} -m fill")
