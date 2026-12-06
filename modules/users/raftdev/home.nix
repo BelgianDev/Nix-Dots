@@ -26,7 +26,7 @@
         signByDefault = true;
       };
 
-      extraConfig = {
+      settings = {
         url."git@github.com:".insteadOf = [
           "https://github.com/"
           "http://github.com/"
