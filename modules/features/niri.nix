@@ -8,31 +8,13 @@
   };
 
   perSystem = { pkgs, lib, config, ... }: {
-    packages.wallpaper-init = pkgs.writeShellScriptBin "wallpaper-init" ''
-        #!${pkgs.runtimeShell}
-        set -euo pipefail
-
-        img="''${1:-}"
-        if [ -z "$img" ]; then
-          echo "wallpaper-init: missing image path argument" >&2
-          exit 1
-        fi
-
-        if ! ${pkgs.awww}/bin/awww query >/dev/null 2>&1; then
-          ${pkgs.awww}/bin/awww-daemon &
-          sleep 0.5
-        fi
-
-        ${pkgs.awww}/bin/awww img "$img" --transition-type fade
-      '';
-
     packages.niri = inputs.wrapper-modules.wrappers.niri.wrap {
       inherit pkgs;
       inherit config;
 
       "config.kdl".content = ''
         spawn-at-startup "${lib.getExe pkgs.vicinae}" "server"
-        spawn-at-startup "${lib.getExe self.packages.${pkgs.stdenv.hostPlatform.system}.wallpaper-init}" "${config.stylix.image}"
+        spawn-at-startup "${pkgs.awww}/bin/awww-daemon"
         //spawn-at-startup "noctalia"
 
         prefer-no-csd
