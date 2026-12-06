@@ -59,32 +59,39 @@
 
           networkmanager = {
             enable = true;
-            ensureProfiles.profiles = optionalAttrs cfg.wireguard.enable {
-              wg-router = {
-                connection = {
-                  id = "wg-router";
-                  type = "wireguard";
-                  interface-name = "wg0";
-                  autoconnect = true;
-                };
+            ensureProfiles = {
+              environmentFiles = optionals cfg.wireguard.enable [
+                config.sops.templates."wg-router-env".path
+              ];
 
-                wireguard = {
-                  private-key-file = config.sops.secrets.wireguard.path;
-                };
+              profiles = optionalAttrs cfg.wireguard.enable {
+                wg-router = {
+                  connection = {
+                    id = "wg-router";
+                    type = "wireguard";
+                    interface-name = "wg0";
+                    autoconnect = true;
+                  };
 
-                "wireguard-peer.DP8MXft57B4QtA6H3A06aGEHBnCIPV6dRiBqX986OUY=" = {
-                  endpoint = "vpn.raftdev.com:51821";
-                  allowed-ips = "192.168.0.0/16;10.10.2.0/24;";
-                  persistent-keepalive = 25;
-                };
+                  wireguard = {
+                    private-key = "$WG_PRIVATE_KEY";
+                    private-key-flags = 0;
+                  };
 
-                ipv4 = {
-                  method = "manual";
-                  address1 = cfg.wireguard.address;
-                };
+                  "wireguard-peer.DP8MXft57B4QtA6H3A06aGEHBnCIPV6dRiBqX986OUY=" = {
+                    endpoint = "https://raftdev.com";
+                    allowed-ips = "192.168.0.0/16;10.10.2.0/24;";
+                    persistent-keepalive = 25;
+                  };
 
-                ipv6 = {
-                  method = "disabled";
+                  ipv4 = {
+                    method = "manual";
+                    address1 = cfg.wireguard.address;
+                  };
+
+                  ipv6 = {
+                    method = "disabled";
+                  };
                 };
               };
             };
@@ -100,20 +107,9 @@
           }
         ];
 
-        systemd.services.wg-router-secret = {
-          description = "Set WireGuard private key on wg-router NetworkManager profile";
-          after = [ "sops-nix.service" "NetworkManager.service" ];
-          wants = [ "NetworkManager.service" ];
-          wantedBy = [ "multi-user.target" ];
-          serviceConfig = {
-            Type = "oneshot";
-            RemainAfterExit = true;
-          };
-          script = ''
-            key="$(${pkgs.coreutils}/bin/tr -d '[:space:]' < ${config.sops.secrets.wireguard.path})"
-            ${pkgs.networkmanager}/bin/nmcli connection modify wg-router \
-              wireguard.private-key "$key" \
-              wireguard.private-key-flags 0
+        sops.templates."wg-router-env" = {
+          content = ''
+            WG_PRIVATE_KEY=${config.sops.placeholder.wireguard}
           '';
         };
       })
