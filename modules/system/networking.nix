@@ -46,6 +46,10 @@
           wireguard-tools
         ];
 
+        dhcpcd.extraConfig = ''
+          nohook resolv.conf
+        '';
+
         networking = {
           hostName = cfg.hostname;
           domain = "home.arpa";
