@@ -17,7 +17,6 @@
   perSystem = { pkgs, lib, config, ... }: {
     packages.niri = inputs.wrapper-modules.wrappers.niri.wrap {
       inherit pkgs;
-      inherit config;
 
       "config.kdl".content = ''
         spawn-at-startup "${lib.getExe pkgs.vicinae}" "server"
