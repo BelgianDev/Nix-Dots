@@ -6,18 +6,22 @@
       package = self.packages.${pkgs.stdenv.hostPlatform.system}.niri;
     };
 
-    environment.systemPackages = with pkgs; [
-      awww
+    environment.systemPackages = [
+      (lib.getExe (
+        pkgs.writeShellScriptBin "wallpaper-init"
+        "${lib.getExe pkgs.swaybg} -i ${self.wallpaper} -m fill"
+      ))
     ];
   };
 
   perSystem = { pkgs, lib, config, ... }: {
     packages.niri = inputs.wrapper-modules.wrappers.niri.wrap {
       inherit pkgs;
+      inherit config;
 
       "config.kdl".content = ''
         spawn-at-startup "${lib.getExe pkgs.vicinae}" "server"
-        spawn-at-startup "${pkgs.awww}/bin/awww-daemon"
+        spawn-at-startup "wallpaper-init"
         //spawn-at-startup "noctalia"
 
         prefer-no-csd
