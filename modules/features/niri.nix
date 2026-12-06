@@ -90,8 +90,8 @@
 
           // Apps
           Mod+R repeat=false { spawn "${lib.getExe pkgs.alacritty}"; }
-          //Mod+W repeat=false { spawn "zen-beta"; }
-          //Mod+E repeat=false { spawn "nautilus"; }
+          Mod+W repeat=false { spawn "${lib.getExe inputs.zen.packages.${pkgs.stdenv.hostPlatform.system}.default}"; }
+          Mod+E repeat=false { spawn "${lib.getExe pkgs.nautilus}"; }
         }
 
         output "DP-3" {
