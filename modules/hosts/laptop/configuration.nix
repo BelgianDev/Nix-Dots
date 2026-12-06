@@ -30,7 +30,7 @@
         self.homeModules.raftdev
       ];
 
-      module.apps = {
+      module.app = {
         obsidian.enable = true;
       };
     };
