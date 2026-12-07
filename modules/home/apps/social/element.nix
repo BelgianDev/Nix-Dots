@@ -13,8 +13,28 @@
     config = mkIf cfg.enable {
       programs.element-desktop = {
         enable = true;
+        
+        # Required to force element to use gnome's keyring
+        package = (symlinkJoin {
+          name = "element-desktop-wrapped";
+          paths = [ element-desktop ];
+          nativeBuildInputs = [ makeWrapper ];
+          postBuild = ''
+            wrapProgram $out/bin/element-desktop \
+              --add-flags '--password-store="gnome-libsecret"'
+          '';
+        });
+
+
         settings = {
           brand = "Matrix";
+
+          default_server_config = {
+            "m.homeserver" = {
+              base_url = "https://matrix.raftdev.com";
+              server_name = "raftdev.com";
+            };
+          };
         };
       };
     };
