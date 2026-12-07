@@ -15,7 +15,7 @@
         enable = true;
         
         # Required to force element to use gnome's keyring
-        package = (symlinkJoin {
+        package = (pkgs.symlinkJoin {
           name = "element-desktop-wrapped";
           paths = [ element-desktop ];
           nativeBuildInputs = [ makeWrapper ];
