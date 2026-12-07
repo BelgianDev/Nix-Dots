@@ -38,6 +38,35 @@
           tint_intensity = 0.3;
         };
 
+        battery = {
+          warning_threshold = 10;
+        };
+
+        brightness = {
+          enable_ddcutil = false;
+          ignore_mmids = [];
+          minimum_brightness = 0.0;
+          sync_all_monitors = false;
+        };
+
+        calendar = {
+          enable = false;
+        };
+
+        control_center = {
+          hidden_tabs = [ "screen-time" ];
+          show_session_button = true;
+          show_shortcut_labels = false;
+          sidebar = "compact";
+          sidebar_section = "compact";
+          width = 700;
+
+          calendar = {
+            show_events_card = true;
+            show_week_numbers = true;
+          };
+        };
+
         bar = {
           order = [ "widgets" ];
 
@@ -85,7 +114,32 @@
             start = [ "clock" "battery" "cpu" "ram" "temp" ];
             thickness = 44;
             widget_spacing = 17;
+
+            dead_zone = {};
           };
+        };
+
+        shell = {
+          app_icon_colorize = false;
+          avatar_path = ./../../assets/avatar.jpg;
+          screen_time_enabled = false;
+          clipboard_enabled = false;
+          telemetry_enabled = false;
+          time_format = "{:%H:%M}";
+          date_format = "%x, %A";
+
+          animation = {
+            enabled = true;
+            speed = 1.0;
+          };
+        };
+
+        wallpaper.enable = false;
+
+        theme = {
+          builtin = "Catppuccin";
+          mode = "dark";
+          pure_black_dark = true;
         };
       };
     };
