@@ -12,7 +12,7 @@
     ];
   };
 
-  perSystem = { pkgs, lib, config, ... }: {
+  perSystem = { pkgs, lib, stylixColors, ... }: {
     packages.niri = inputs.wrapper-modules.wrappers.niri.wrap {
       inherit pkgs;
 
@@ -133,7 +133,7 @@
           focus-ring {
             width 3
           
-            active-gradient from="#fca7ea" to="#c8d3f5" angle=45
+            active-gradient from="${stylixColors.base0E}" to="${stylixColors.base0C}" angle=45
           }
 
           shadow {
