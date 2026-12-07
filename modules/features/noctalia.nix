@@ -74,11 +74,11 @@
             auto_hide = false;
             auto_hide_delay_ms = 0;
             background_opacity = 0.75;
-            border = "outline";
+            border = "outline_variant";
             border_width = 0.0;
             capsule = false;
             capsule_border_width = 1.0;
-            capsule_fill = "surface_variant";
+            capsule_fill = "surface_container";
             capsule_group = [];
             capsule_opacity = 1.0;
             capsule_padding = 6.0;
@@ -175,7 +175,7 @@
         };
 
         shell = {
-          app_icon_colorize = false;
+          colorize_icons = false;
           avatar_path = ./../../assets/avatar.jpg;
           screen_time_enabled = false;
           clipboard_enabled = false;
