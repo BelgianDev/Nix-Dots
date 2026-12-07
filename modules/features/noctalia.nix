@@ -175,7 +175,7 @@
         };
 
         shell = {
-          colorize_icons = false;
+          app_icon_colorize = false;
           avatar_path = ./../../assets/avatar.jpg;
           screen_time_enabled = false;
           clipboard_enabled = false;
