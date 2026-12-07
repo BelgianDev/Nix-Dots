@@ -12,6 +12,12 @@
       self.nixosModules.theme
     ];
 
+    services.upower = {
+      enable = true;
+      percentageLow = 20;
+      percentageCritical = 5;
+    };
+
     time.timeZone = "Europe/Brussels";
 
     i18n = {
