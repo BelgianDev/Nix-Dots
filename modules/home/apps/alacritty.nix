@@ -1,6 +1,6 @@
 { self, ... }: {
 
-  flake.homeModules.obsidian = { config, lib, pkgs, ... }:
+  flake.homeModules.alacritty = { config, lib, pkgs, ... }:
   with lib;
 
   let
