@@ -1,6 +1,6 @@
 { self, inputs, ... }: {
 
-  flake.nixosModules.niri = { pkgs, lib, config, ... }: {
+  flake.nixosModules.noctalia = { pkgs, lib, config, ... }: {
     programs.noctalia = {
       enable = true;
       package = self.packages.${pkgs.stdenv.hostPlatform.system}.noctalia-shell;
