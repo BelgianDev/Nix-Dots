@@ -119,6 +119,61 @@
           };
         };
 
+        desktop_widgets = {
+          enable = true;
+          widget_order = [ "weather" "clock" ];
+
+          grid = {
+            cell_size = 16;
+            major_interval = 4;
+            visible = true;
+          };
+
+          weather = {
+            box_height = 80.0;
+            box_width = 256.0;
+            cx = 1770.0;
+            cy = 1020.0;
+            enabled = true;
+            output = "*";
+            placement_height = 1080.0;
+            placement_width = 1920.0;
+            rotation = 0.0;
+            type = "weather";
+
+            settings = {
+              background = false;
+              font_family = "JetBrainsMono Nerd Font";
+              shadow = false;
+            };
+          };
+
+          clock = {
+            box_height = 96.0;
+            box_width = 272.0;
+            cx = 960.0;
+            cy = 188.0;
+            enabled = true;
+            output = "*";
+            placement_height = 1080.0;
+            placement_width = 1920.0;
+            rotation = 0.0;
+            type = "clock";
+            
+            settings = {
+              background = false;
+              font_family = "JetBrainsMono Nerd Font";
+              shadow = false;
+            };
+          };
+        };
+
+        location = {
+          address = "Brussels, Belgium";
+          auto_locate = false;
+          custom_schedule = false;
+        };
+
         shell = {
           app_icon_colorize = false;
           avatar_path = ./../../assets/avatar.jpg;
