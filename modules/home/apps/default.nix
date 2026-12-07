@@ -2,8 +2,6 @@
 
   flake.homeModules.apps = { config, lib, ... }: with lib; {
     imports = [
-      inputs.stylix.homeModules.stylix
-
       self.homeModules.alacritty
       self.homeModules.obsidian
     ];
