@@ -3,7 +3,7 @@
   flake.nixosModules.noctalia = { pkgs, lib, config, ... }: {
     programs.noctalia = {
       enable = true;
-      package = self.packages.${pkgs.stdenv.hostPlatform.system}.noctalia-shell;
+      package = self.packages.${pkgs.stdenv.hostPlatform.system}.noctalia;
     };
 
     environment.systemPackages = [ # TODO: Change this to something more native instead of hijacking a script
@@ -13,7 +13,7 @@
   };
 
   perSystem = { pkgs, lib, config, ... }: {
-    packages.noctalia-shell = inputs.wrapper-modules.wrappers.noctalia-shell.wrap {
+    packages.noctalia = inputs.wrapper-modules.wrappers.noctalia.wrap {
       inherit pkgs;
 
       settings = {

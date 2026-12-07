@@ -19,7 +19,7 @@
       "config.kdl".content = ''
         spawn-at-startup "${lib.getExe pkgs.vicinae}" "server"
         spawn-at-startup "wallpaper-init"
-        spawn-at-startup ${lib.getExe self.packages.${pkgs.stdenv.hostPlatform.system}.noctalia-shell}
+        spawn-at-startup ${lib.getExe self.packages.${pkgs.stdenv.hostPlatform.system}.noctalia}
 
         prefer-no-csd
         screenshot-path "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png"
