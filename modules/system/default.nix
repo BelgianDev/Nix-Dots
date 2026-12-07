@@ -2,6 +2,7 @@
 
   flake.nixosModules.system = { config, lib, ... }: {
     imports = [
+      self.nixosModules.bluetooth
       self.nixosModules.bootLoader
       self.nixosModules.displayManager
       self.nixosModules.keyring
