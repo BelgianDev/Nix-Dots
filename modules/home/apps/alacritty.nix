@@ -7,7 +7,7 @@
     cfg = config.module.app.alacritty;
   in {
     options.module.app.alacritty = {
-      enable = mkEnableOption "Enable Alacritty.";
+      enable = mkEnableOption "Enable Alacritty";
     };
 
     config = mkIf cfg.enable {
@@ -21,7 +21,7 @@
             decorations = "none";
             padding = {
               x = 15;
-              y = 16;
+              y = 15;
             };
           };
         };

@@ -7,7 +7,7 @@
     cfg = config.module.app.obsidian;
   in {
     options.module.app.obsidian = {
-      enable = mkEnableOption "Enable Obsidian.";
+      enable = mkEnableOption "Enable Obsidian";
     };
 
     config = mkIf cfg.enable {
