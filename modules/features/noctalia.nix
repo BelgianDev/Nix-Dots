@@ -127,7 +127,7 @@
 
         desktop_widgets = {
           enabled = true;
-          widget_order = [ "clock" "date" ];
+          widget_order = [ "clock_dp3" "date_dp3" "clock_hdmi_a_1" "date_hdmi_a_1" "clock_edp_1" "date_edp_1"];
 
           grid = {
             cell_size = 16;
@@ -136,12 +136,12 @@
           };
 
           widget = {
-            clock = {
+            clock_dp3 = {
               box_height = 144.0;
               box_width = 288.0;
               cx = 960.0;
               cy = 140.0;
-              output = "*";
+              output = "DP-3";
               placement_height = 1080.0;
               placement_width = 1920.0;
               rotation = 0.0;
@@ -153,12 +153,82 @@
               };
             };
 
-            date = {
+            date_dp3 = {
               box_height = 32.0;
               box_width = 304.0;
               cx = 960.0;
               cy = 204.0;
-              output = "*";
+              output = "DP-3";
+              placement_height = 1080.0;
+              placement_width = 1920.0;
+              rotation = 0.0;
+              type = "clock";
+              
+              settings = {
+                background = false;
+                color = "on_surface_variant";
+                format = "{:%d/%m%Y}";
+              };
+            };
+
+            clock_hdmi_a_1 = {
+              box_height = 144.0;
+              box_width = 288.0;
+              cx = 960.0;
+              cy = 140.0;
+              output = "HDMI-A-1";
+              placement_height = 1080.0;
+              placement_width = 1920.0;
+              rotation = 0.0;
+              type = "clock";
+
+              settings = {
+                background = false;
+                clock_style = "digital";
+              };
+            };
+
+            date_hdmi_a_1 = {
+              box_height = 32.0;
+              box_width = 304.0;
+              cx = 960.0;
+              cy = 204.0;
+              output = "HDMI-A-1";
+              placement_height = 1080.0;
+              placement_width = 1920.0;
+              rotation = 0.0;
+              type = "clock";
+              
+              settings = {
+                background = false;
+                color = "on_surface_variant";
+                format = "{:%d/%m%Y}";
+              };
+            };
+
+            clock_edp_1 = {
+              box_height = 144.0;
+              box_width = 288.0;
+              cx = 960.0;
+              cy = 140.0;
+              output = "eDP-1";
+              placement_height = 1080.0;
+              placement_width = 1920.0;
+              rotation = 0.0;
+              type = "clock";
+
+              settings = {
+                background = false;
+                clock_style = "digital";
+              };
+            };
+
+            date_edp_1 = {
+              box_height = 32.0;
+              box_width = 304.0;
+              cx = 960.0;
+              cy = 204.0;
+              output = "eDP-1";
               placement_height = 1080.0;
               placement_width = 1920.0;
               rotation = 0.0;
