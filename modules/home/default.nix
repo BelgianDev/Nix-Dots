@@ -5,5 +5,7 @@
       self.homeModules.ssh
       self.homeModules.zen
     ];
+
+    services.mpris-proxy.enable = true; # Bluetooth device media control
   };
 }
