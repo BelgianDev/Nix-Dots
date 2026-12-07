@@ -12,14 +12,14 @@
     ];
   };
 
-  perSystem = { pkgs, lib, stylixColors, ... }: {
+  perSystem = { pkgs, lib, config, ... }: {
     packages.niri = inputs.wrapper-modules.wrappers.niri.wrap {
       inherit pkgs;
 
       "config.kdl".content = ''
         spawn-at-startup "${lib.getExe pkgs.vicinae}" "server"
         spawn-at-startup "wallpaper-init"
-        //spawn-at-startup "noctalia"
+        spawn-at-startup ${lib.getExe self.packages.${pkgs.stdenv.hostPlatform.system}.noctalia-shell}
 
         prefer-no-csd
         screenshot-path "~/Pictures/Screenshots/Screenshot from %Y-%m-%d %H-%M-%S.png"
@@ -133,7 +133,7 @@
           focus-ring {
             width 3
           
-            active-gradient from="${stylixColors.base0E}" to="${stylixColors.base0C}" angle=45
+            active-gradient from="#fca7ea" to="#c8d3f5" angle=45
           }
 
           shadow {
