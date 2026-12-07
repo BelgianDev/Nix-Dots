@@ -17,8 +17,8 @@
         # Required to force element to use gnome's keyring
         package = (pkgs.symlinkJoin {
           name = "element-desktop-wrapped";
-          paths = [ element-desktop ];
-          nativeBuildInputs = [ makeWrapper ];
+          paths = [ pkgs.element-desktop ];
+          nativeBuildInputs = [ pkgs.makeWrapper ];
           postBuild = ''
             wrapProgram $out/bin/element-desktop \
               --add-flags '--password-store="gnome-libsecret"'
