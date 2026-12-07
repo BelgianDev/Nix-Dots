@@ -51,9 +51,6 @@
           domain = "home.arpa";
           useNetworkd = false;
 
-          dhcpcd.extraConfig = ''
-            nohook resolv.conf
-          '';
           nameservers = [
             "192.168.0.1"
             "1.1.1.1"
@@ -63,6 +60,7 @@
 
           networkmanager = {
             enable = true;
+            dns = "none";
             ensureProfiles = {
               environmentFiles = optionals cfg.wireguard.enable [
                 config.sops.templates."wg-router-env".path
