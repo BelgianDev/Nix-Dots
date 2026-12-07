@@ -28,6 +28,9 @@
 
         settings = {
           brand = "Matrix";
+          default_theme = "dark";
+          disable_guests = true;
+          force_verification = false;
 
           default_server_config = {
             "m.homeserver" = {
