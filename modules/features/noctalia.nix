@@ -290,7 +290,7 @@
           };
 
           panel = {
-            border_color = "outline";
+            border_color = "outline_variant";
             border_width = 1.0;
             borders = true;
             clipboard_placement = "floating";
