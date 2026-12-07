@@ -63,7 +63,7 @@
         };
 
         notification = {
-          background_opacity = 0.5;
+          background_opacity = 1;
           border = false;
           enable_daemon = true;
           history_retention_hours = 3;
@@ -123,6 +123,33 @@
 
             dead_zone = {};
           };
+        };
+
+        widget = {
+          audio_visualizer = {
+            bands = 50;
+            capsule = true;
+            capsule_padding = 15;
+            capsule_radius = "auto";
+            color_2 = "secondary";
+            show_when_idle = true;
+            type = "audio_visualizer";
+            width = 300;
+
+            actions = {
+              left = "panel-toggle control-center media";
+            };
+          };
+
+          date = {
+            format = "{:%a %d %b}";
+            type = "clock";
+          };
+
+          cpu.show_value = false;
+          ram.show_value = false;
+          temp.show_value = false;
+          network.show_label = false;
         };
 
         desktop_widgets = {
