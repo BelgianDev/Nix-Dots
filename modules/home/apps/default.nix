@@ -6,7 +6,9 @@
       self.homeModules.obsidian
 
       # Social
-      self.homeModules.elementDesktop
+      self.homeModules.matrix
+      self.homeModules.discord
+      self.homeModules.teams
     ];
 
     module.app = {
@@ -14,7 +16,9 @@
       alacritty.enable = mkDefault true;
 
       social = {
-        element.enable = mkDefault true;
+        matrix.enable = mkDefault true;
+        discord.enable = mkDefault false;
+        teams.enable = mkDefault true;
       };
     };
 

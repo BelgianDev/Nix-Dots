@@ -1,13 +1,13 @@
 { self, ... }: {
 
-  flake.homeModules.elementDesktop = { config, lib, pkgs, ... }:
+  flake.homeModules.matrix = { config, lib, pkgs, ... }:
   with lib;
 
   let
-    cfg = config.module.app.social.element;
+    cfg = config.module.app.social.matrix;
   in {
-    options.module.app.social.element = {
-      enable = mkEnableOption "Enable element desktop";
+    options.module.app.social.matrix = {
+      enable = mkEnableOption "Enable the matrix client";
     };
 
     config = mkIf cfg.enable {
@@ -35,7 +35,7 @@
           default_server_config = {
             "m.homeserver" = {
               base_url = "https://matrix.raftdev.com";
-              server_name = "raftdev.com";
+              server_name = "matrix.raftdev.com";
             };
           };
         };

@@ -22,7 +22,15 @@
       git
     ];
 
-    services.openssh.enable = true;
+    home-manager.users.raftdev = { ... }: {
+      imports = [
+        self.homeModules.raftdev
+      ];
+
+      module.app = {
+        social.discord.enable = true;
+      };
+    };
     system.stateVersion = "26.11";
   };
 }
