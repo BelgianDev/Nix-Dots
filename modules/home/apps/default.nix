@@ -2,6 +2,7 @@
 
   flake.homeModules.apps = { config, lib, ... }: with lib; {
     imports = [
+      self.homeModules.alacritty
       self.homeModules.obsidian
     ];
 
