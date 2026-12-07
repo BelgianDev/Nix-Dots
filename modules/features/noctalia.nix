@@ -17,6 +17,11 @@
       inherit pkgs;
 
       settings = {
+        calendar.enabled = false;
+        hot_corners.enabled = false;
+        wallpaper.enabled = false;
+        backdrop.enabled = false;
+
         accessibility = {
           high_contrast = false;
           ui_scale = 1.0;
@@ -32,12 +37,6 @@
           sound_volume = 1;
         };
 
-        backdrop = {
-          blur_intensity = 0.5;
-          enable = false;
-          tint_intensity = 0.3;
-        };
-
         battery = {
           warning_threshold = 10;
         };
@@ -47,10 +46,6 @@
           ignore_mmids = [];
           minimum_brightness = 0.0;
           sync_all_monitors = false;
-        };
-
-        calendar = {
-          enable = false;
         };
 
         control_center = {
@@ -65,6 +60,17 @@
             show_events_card = true;
             show_week_numbers = true;
           };
+        };
+
+        notification = {
+          background_opacity = 0.5;
+          border = false;
+          enable_daemon = true;
+          history_retention_hours = 3;
+          position = "bottom_right";
+          show_app_name = true;
+          show_actions = false;
+          max_visible = 2;
         };
 
         bar = {
@@ -120,8 +126,8 @@
         };
 
         desktop_widgets = {
-          enable = true;
-          widget_order = [ "weather" "clock" ];
+          enabled = true;
+          widget_order = [ "clock" "date" ];
 
           grid = {
             cell_size = 16;
@@ -129,41 +135,40 @@
             visible = true;
           };
 
-          weather = {
-            box_height = 80.0;
-            box_width = 256.0;
-            cx = 1770.0;
-            cy = 1020.0;
-            enabled = true;
-            output = "*";
-            placement_height = 1080.0;
-            placement_width = 1920.0;
-            rotation = 0.0;
-            type = "weather";
+          widget = {
+            clock = {
+              box_height = 144.0;
+              box_width = 288.0;
+              cx = 960.0;
+              cy = 140.0;
+              output = "*";
+              placement_height = 1080.0;
+              placement_width = 1920.0;
+              rotation = 0.0;
+              type = "clock";
 
-            settings = {
-              background = false;
-              font_family = "JetBrainsMono Nerd Font";
-              shadow = false;
+              settings = {
+                background = false;
+                clock_style = "digital";
+              };
             };
-          };
 
-          clock = {
-            box_height = 96.0;
-            box_width = 272.0;
-            cx = 960.0;
-            cy = 188.0;
-            enabled = true;
-            output = "*";
-            placement_height = 1080.0;
-            placement_width = 1920.0;
-            rotation = 0.0;
-            type = "clock";
-            
-            settings = {
-              background = false;
-              font_family = "JetBrainsMono Nerd Font";
-              shadow = false;
+            date = {
+              box_height = 32.0;
+              box_width = 304.0;
+              cx = 960.0;
+              cy = 204.0;
+              output = "*";
+              placement_height = 1080.0;
+              placement_width = 1920.0;
+              rotation = 0.0;
+              type = "clock";
+              
+              settings = {
+                background = false;
+                color = "on_surface_variant";
+                format = "{:%d/%m%Y}";
+              };
             };
           };
         };
@@ -175,7 +180,6 @@
         };
 
         shell = {
-          app_icon_colorize = false;
           avatar_path = ./../../assets/avatar.jpg;
           screen_time_enabled = false;
           clipboard_enabled = false;
@@ -188,8 +192,6 @@
             speed = 1.0;
           };
         };
-
-        wallpaper.enable = false;
 
         theme = {
           builtin = "Catppuccin";
