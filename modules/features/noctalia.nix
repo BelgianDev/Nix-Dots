@@ -288,6 +288,35 @@
             enabled = true;
             speed = 1.0;
           };
+
+          panel = {
+            border_color = "outline";
+            border_width = 1.0;
+            borders = true;
+            clipboard_placement = "floating";
+            clipboard_position = "center";
+            control_center_placement = "attached";
+            control_center_position = "auto";
+            floating_layer = "overlay";
+            floating_offset = 8;
+            launcher_placement = "floating";
+            launcher_position = "center";
+            list_item_background = false;
+            open_near_click_clipboard = false;
+            open_near_click_control_center = true;
+            open_near_click_launcher = false;
+            open_near_click_session = false;
+            open_near_click_wallpaper = false;
+            polkit_placement = "floating";
+            polkit_position = "center";
+            session_placement = "attached";
+            session_position = "auto";
+            shadow = true;
+            transparency_mode = "glass";
+            wallpaper_placement = "attached";
+            wallpaper_position = "auto";
+            wallpaper_show_names = true;
+          };
         };
 
         theme = {
