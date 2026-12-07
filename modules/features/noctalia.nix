@@ -167,7 +167,7 @@
               settings = {
                 background = false;
                 color = "on_surface_variant";
-                format = "{:%d/%m%Y}";
+                format = "{:%d/%m/%Y}";
               };
             };
 
@@ -202,7 +202,7 @@
               settings = {
                 background = false;
                 color = "on_surface_variant";
-                format = "{:%d/%m%Y}";
+                format = "{:%d/%m/%Y}";
               };
             };
 
@@ -237,7 +237,7 @@
               settings = {
                 background = false;
                 color = "on_surface_variant";
-                format = "{:%d/%m%Y}";
+                format = "{:%d/%m/%Y}";
               };
             };
           };
