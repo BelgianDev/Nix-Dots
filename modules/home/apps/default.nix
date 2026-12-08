@@ -9,6 +9,9 @@
       self.homeModules.matrix
       self.homeModules.discord
       self.homeModules.teams
+
+      # Games
+      self.homeModules.gaming
     ];
 
     module.app = {
@@ -19,6 +22,11 @@
         matrix.enable = mkDefault true;
         discord.enable = mkDefault false;
         teams.enable = mkDefault true;
+      };
+
+      gaming = {
+        minecraft.enable = mkDefault true;
+        steam.enable = mkDefault false;
       };
     };
 
