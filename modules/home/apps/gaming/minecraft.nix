@@ -32,15 +32,6 @@
           MaxMemAlloc= 10240; # Over 8Gb, even with heavy modded packs performance usually starts to worsen.
         };
       };
-
-      home.packages = with pkgs; [
-        openjdk # LTS
-
-        # Java specific versions for minecraft
-        openjdk8
-        openjdk21
-        openjdk25
-      ];
     };
   };
 }
