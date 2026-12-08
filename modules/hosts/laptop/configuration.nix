@@ -10,6 +10,7 @@
 
     module = {
       boot.enable = true;
+      docker.enable = true;
       
       secrets = {
         wireguard = "laptop";

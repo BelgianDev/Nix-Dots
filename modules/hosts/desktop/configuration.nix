@@ -8,19 +8,21 @@
       self.nixosModules.users
     ];
 
-    module.boot = {
-      enable = true;
-    };
+    module = {
+      boot.enable = true;
+      docker.enable = true;
+      
+      secrets = {
+        ssh-key = "desktop";
+      };
 
-    networking = {
-      hostName = "desktop";
-      networkmanager.enable = true;
+      networking = {
+        hostname = "desktop";
+        wireguard = {
+          enable = false;
+        };
+      };
     };
-
-    environment.systemPackages = with pkgs; [
-      nano
-      git
-    ];
 
     home-manager.users.raftdev = { ... }: {
       imports = [

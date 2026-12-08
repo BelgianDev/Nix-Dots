@@ -9,7 +9,9 @@
       self.homeModules.kicad
 
       # Dev
+      self.homeModules.c
       self.homeModules.intelij
+      self.homeModules.kubernetes
 
       # Games
       self.homeModules.gaming
@@ -33,7 +35,9 @@
       };
 
       dev = {
+        c.enable = mkDefault true;
         intelij.enable = mkDefault true;
+        kubernetes.enable = mkDefault true;
       };
 
       gaming = {

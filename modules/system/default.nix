@@ -5,6 +5,7 @@
       self.nixosModules.bluetooth
       self.nixosModules.bootLoader
       self.nixosModules.displayManager
+      self.nixosModules.docker
       self.nixosModules.kernel
       self.nixosModules.keyring
       self.nixosModules.networking
