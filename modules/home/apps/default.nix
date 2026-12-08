@@ -5,6 +5,9 @@
       self.homeModules.alacritty
       self.homeModules.obsidian
 
+      # Computer Assisted Design software
+      self.homeModules.kicad
+
       # Games
       self.homeModules.gaming
 
@@ -21,6 +24,10 @@
     module.app = {
       obsidian.enable = mkDefault true;
       alacritty.enable = mkDefault true;
+
+      cad = {
+        kicad.enable = mkDefault true;
+      };
 
       gaming = {
         minecraft.enable = mkDefault true;
