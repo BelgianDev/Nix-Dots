@@ -13,6 +13,7 @@
       self.nixosModules.secrets
       self.nixosModules.shell
       self.nixosModules.theme
+      self.nixosModules.virtualisation
     ];
 
     # Useful tools
