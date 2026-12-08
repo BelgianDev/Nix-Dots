@@ -12,9 +12,7 @@
       package = pkgs.openjdk25;
     };
 
-
     home.packages = with pkgs; [
-      
       # Java specific versions for minecraft
       (lib.hiPrio openjdk25) 
       (lib.lowPrio openjdk21)

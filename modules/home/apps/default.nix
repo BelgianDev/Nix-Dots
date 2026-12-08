@@ -8,6 +8,9 @@
       # Computer Assisted Design software
       self.homeModules.kicad
 
+      # Dev
+      self.homeModules.intelij
+
       # Games
       self.homeModules.gaming
 
@@ -27,6 +30,10 @@
 
       cad = {
         kicad.enable = mkDefault true;
+      };
+
+      dev = {
+        intelij.enable = mkDefault true;
       };
 
       gaming = {
