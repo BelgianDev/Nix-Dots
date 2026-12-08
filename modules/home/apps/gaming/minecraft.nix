@@ -33,7 +33,7 @@
         };
       };
 
-      user.packages = with pkgs; [
+      home.packages = with pkgs; [
         openjdk # LTS
 
         # Java specific versions for minecraft
