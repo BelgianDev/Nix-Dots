@@ -9,6 +9,7 @@
     imports = [
       self.homeModules.minecraft
       self.homeModules.steam
+      self.homeModules.switch
     ];
 
     options.module.app.gaming = {

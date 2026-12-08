@@ -25,6 +25,7 @@
       gaming = {
         minecraft.enable = mkDefault true;
         steam.enable = mkDefault false;
+        switch.enable = mkDefault false;
       };
 
       music = {
