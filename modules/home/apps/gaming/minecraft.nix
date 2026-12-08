@@ -13,7 +13,7 @@
     config = mkIf cfg.enable {
       module.app.gaming.enable = mkDefault true; # Activate the common game module
 
-      programs.prismLauncher = {
+      programs.prismlauncher = {
         enable = true;
         package = (pkgs.prismlauncher.override {
           textToSpeechSupport = false; # Disable the annoying narrator
