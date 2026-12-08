@@ -1,6 +1,6 @@
 { self, ... }: {
 
-  flake.homeModules.gamingCommon = { config, lib, pkgs, ... }:
+  flake.homeModules.gaming = { config, lib, pkgs, ... }:
   with lib;
 
   let
