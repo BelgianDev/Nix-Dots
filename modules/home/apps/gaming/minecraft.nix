@@ -16,7 +16,7 @@
       programs.prismLauncher = {
         enable = true;
         package = (pkgs.prismlauncher.override {
-          textToSpeedSupport = false; # Disable the annoying narrator
+          textToSpeechSupport = false; # Disable the annoying narrator
         });
 
         settings = {
