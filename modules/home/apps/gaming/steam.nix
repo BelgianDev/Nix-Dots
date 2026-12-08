@@ -11,7 +11,7 @@
     };
 
     config = mkIf cfg.enable {
-      module.app.gamin.enable = mkDefault true; # Activate the common game module
+      module.app.gaming.enable = mkDefault true; # Activate the common game module
 
       home.packages = with pkgs; [
         steam
