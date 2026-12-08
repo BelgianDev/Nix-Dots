@@ -11,9 +11,9 @@
     };
 
     config = mkIf cfg.enable {
-      programs.spicetify = {
-        enable = true;
-      };
+      home.packages = with pkgs; [
+        spotify
+      ];
     };
   };
 }
