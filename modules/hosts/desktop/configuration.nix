@@ -29,8 +29,15 @@
 
       module.app = {
         social.discord.enable = true;
+        music.spotify.enable = true;
+
+        gaming = {
+          minecraft.enable = true;
+          steam.enable = true;
+        };
       };
     };
+
     system.stateVersion = "26.11";
   };
 }
