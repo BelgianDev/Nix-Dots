@@ -20,7 +20,6 @@
         });
 
         settings = {
-          ApplicationTheme = "system";
           CatFit = "fit";
           CatOpacity = "100";
 
