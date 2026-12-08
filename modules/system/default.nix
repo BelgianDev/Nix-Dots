@@ -13,6 +13,10 @@
       self.nixosModules.theme
     ];
 
+    # Useful tools
+    programs.gamescope.enable = true;
+    programs.gamemode.enable = true;
+
     services.upower = {
       enable = true;
     };

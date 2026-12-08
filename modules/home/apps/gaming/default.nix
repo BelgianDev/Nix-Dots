@@ -30,9 +30,6 @@
         };
       };
 
-      programs.gamemode.enable = true;
-      programs.gamescope.enable = true;
-
       home.packages = with pkgs; [
         protonplus
       ];
