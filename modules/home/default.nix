@@ -22,9 +22,20 @@
     # XDG
     xdg = {
       enable = true;
+
       userDirs = {
         enable = true;
         createDirectories = true;
+      };
+
+      mimeApps = {
+        enable = true;
+        defaultApplications = {
+          "text/html" = "zen-beta.desktop";
+          "x-scheme-handler/http" = "zen-beta.desktop";
+          "x-scheme-handler/https" = "zen-beta.desktop";
+          "application/pdf" = "zen-beta.desktop";
+        };
       };
     };
 
