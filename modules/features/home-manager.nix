@@ -11,6 +11,8 @@
       extraSpecialArgs = {
         systemConfig = config;
       };
+
+      backupFileExtension = "bak";
     };    
   };
 }
