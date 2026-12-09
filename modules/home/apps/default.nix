@@ -14,6 +14,7 @@
 
       # Editors
       self.homeModules.intelij
+      self.homeModules.neovim
       self.homeModules.zed
 
       # Games
@@ -40,6 +41,7 @@
       editor = {
         intelij.enable = mkDefault true;
         zed.enable = mkDefault true;
+        neovim.enable = mkDefault true;
       };
 
       dev = {
