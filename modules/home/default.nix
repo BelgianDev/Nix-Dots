@@ -6,6 +6,9 @@
       self.homeModules.zen
     ];
 
+    # Home Manager
+    home-manager.backupFileExtension = "bak";
+
     # Java
     programs.java = {
       enable = true;
