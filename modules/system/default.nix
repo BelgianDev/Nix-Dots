@@ -4,6 +4,7 @@
     imports = [
       self.nixosModules.bluetooth
       self.nixosModules.bootLoader
+      self.nixosModules.disks
       self.nixosModules.displayManager
       self.nixosModules.docker
       self.nixosModules.kernel

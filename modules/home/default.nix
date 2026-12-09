@@ -3,6 +3,7 @@
     imports = [
       self.homeModules.apps
       self.homeModules.ssh
+      self.homeModules.vicinae
       self.homeModules.zen
     ];
 
