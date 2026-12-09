@@ -30,15 +30,15 @@
             diagnostics = false;
             metrics = false;
           };
-        };
 
-        languages = {
-          Nix = {
-            language_servers = [ "nixd" "!nil" ];
-            formatter = {
-              external = {
-                command = "alejandra";
-                arguments = [ "--quiet" "--" ];
+          languages = {
+            Nix = {
+              language_servers = [ "nixd" "!nil" ];
+              formatter = {
+                external = {
+                  command = "alejandra";
+                  arguments = [ "--quiet" "--" ];
+                };
               };
             };
           };
