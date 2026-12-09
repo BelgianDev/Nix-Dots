@@ -10,8 +10,11 @@
 
       # Dev
       self.homeModules.c
-      self.homeModules.intelij
       self.homeModules.kubernetes
+
+      # Editors
+      self.homeModules.intelij
+      self.homeModules.zed
 
       # Games
       self.homeModules.gaming
