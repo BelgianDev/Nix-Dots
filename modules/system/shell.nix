@@ -35,6 +35,7 @@
       zip
       xz
       p7zip
+      termscp
 
       # Networking
       ipcalc

@@ -34,9 +34,13 @@
         kicad.enable = mkDefault true;
       };
 
+      editor = {
+        intelij.enable = mkDefault true;
+        zed.enable = mkDefault true;
+      };
+
       dev = {
         c.enable = mkDefault true;
-        intelij.enable = mkDefault true;
         kubernetes.enable = mkDefault true;
       };
 

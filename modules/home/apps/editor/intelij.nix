@@ -4,9 +4,9 @@
   with lib;
 
   let
-    cfg = config.module.app.dev.intelij;
+    cfg = config.module.app.editor.intelij;
   in {
-    options.module.app.dev.intelij = {
+    options.module.app.editor.intelij = {
       enable = mkEnableOption "Enable Intelij Utltimate";
     };
 
