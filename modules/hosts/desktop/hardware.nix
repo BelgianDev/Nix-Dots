@@ -1,9 +1,9 @@
 { self, inputs, ... }: {
 
   flake.nixosModules.desktopHardware = { lib, modulesPath, config, ... }: {
-    imports = [ 
+    imports = [
       (modulesPath + "/installer/scan/not-detected.nix")
-      
+
       # Hardware modules
       self.nixosModules.amdGPU
       self.nixosModules.firmware
@@ -16,28 +16,31 @@
     boot.extraModulePackages = [ ];
 
     fileSystems."/" =
-      { device = "/dev/disk/by-uuid/aaacbd8f-d86f-427d-9983-17d48248996f";
+      { device = "/dev/disk/by-uuid/19d4fd58-1c62-4ba1-bdc1-488afafb3cd8";
         fsType = "btrfs";
-        options = [ "subvol=@" ];
+      };
+
+    fileSystems."/home" =
+      { device = "/dev/disk/by-uuid/19d4fd58-1c62-4ba1-bdc1-488afafb3cd8";
+        fsType = "btrfs";
+        options = [ "subvol=home" ];
+      };
+
+    fileSystems."/nix" =
+      { device = "/dev/disk/by-uuid/19d4fd58-1c62-4ba1-bdc1-488afafb3cd8";
+        fsType = "btrfs";
+        options = [ "subvol=nix" ];
       };
 
     fileSystems."/boot" =
-      { device = "/dev/disk/by-uuid/B444-BB43";
+      { device = "/dev/disk/by-uuid/E8A2-CC86";
         fsType = "vfat";
         options = [ "fmask=0077" "dmask=0077" ];
       };
 
     swapDevices =
-      [ { device = "/dev/disk/by-uuid/0e33fdca-30df-4056-9775-2b8080694f91"; }
+      [ { device = "/dev/disk/by-uuid/95fb4801-f4e2-42d6-abe1-ef748abc73d3"; }
       ];
-  
-    # Enables DHCP on each ethernet and wireless interface. In case of scripted networking
-    # (the default) this is the recommended approach. When using systemd-networkd it's
-    # still possible to use this option, but it's recommended to use it in conjunction
-    # with explicit per-interface declarations with `networking.interfaces.<interface>.useDHCP`.
-    networking.useDHCP = lib.mkDefault true;
-    # networking.interfaces.enp8s0.useDHCP = lib.mkDefault true;
-    # networking.interfaces.wlp7s0.useDHCP = lib.mkDefault true;
 
     nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
     hardware.cpu.amd.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
