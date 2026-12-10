@@ -7,13 +7,13 @@
     cfg = config.module.app.dev.kubernetes;
   in {
     options.module.app.dev.kubernetes = {
-      enable = mkEnableOption "Enable C tools and toolchains";
+      enable = mkEnableOption "Enable kubernetes tools";
     };
 
     config = mkIf cfg.enable {
       home.packages = with pkgs; [
         kubectl
-        flux
+        fluxcd
         kustomize
         cilium-cli
       ];

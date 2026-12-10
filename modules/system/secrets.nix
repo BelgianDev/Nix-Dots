@@ -1,12 +1,12 @@
 { self, inputs, ...}: {
 
-  flake.nixosModules.secrets = { pkgs, lib, config, ... }: 
+  flake.nixosModules.secrets = { pkgs, lib, config, ... }:
 
-  with lib;  
-    
-  let 
+  with lib;
+
+  let
     cfg = config.module.secrets;
-  in 
+  in
   {
     imports = [
       inputs.sops.nixosModules.sops
@@ -34,7 +34,15 @@
       sops = {
         defaultSopsFile = ./../../secrets/secrets.yaml;
         age.keyFile = "/home/raftdev/.config/sops/age/keys.txt";
-        
+
+        templates."truenas-nas-share-credentials" = {
+          mode = "0400";
+          content = ''
+            username=${config.sops.placeholder.nas-share-username}
+            password=${config.sops.placeholder.nas-share-password}
+          '';
+        };
+
         secrets = {
           # RClone
           "rclone/media/user" = {

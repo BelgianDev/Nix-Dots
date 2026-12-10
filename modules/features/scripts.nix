@@ -1,6 +1,6 @@
-{ self, inputs, ... }: {
+{ self, ... }: {
 
-  flake.nixosModules.cliTools = { pkgs, lib, config, ... }: {
+  flake.nixosModules.scripts = { pkgs, lib, config, ... }: {
     environment.systemPackages = [
       self.packages.${pkgs.stdenv.hostPlatform.system}.copy-safe
       self.packages.${pkgs.stdenv.hostPlatform.system}.copy-validate

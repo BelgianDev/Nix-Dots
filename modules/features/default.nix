@@ -5,6 +5,7 @@
       self.nixosModules.homeManager
       self.nixosModules.niri
       self.nixosModules.noctalia
+      self.nixosModules.scripts
     ];
   };
 }
