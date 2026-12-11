@@ -13,6 +13,7 @@
       self.homeModules.kubernetes
 
       # Editors
+      self.homeModules.clion
       self.homeModules.intelij
       self.homeModules.neovim
       self.homeModules.zed
@@ -39,6 +40,7 @@
       };
 
       editor = {
+        clion.enable = mkDefault true;
         intelij.enable = mkDefault true;
         zed.enable = mkDefault true;
         neovim.enable = mkDefault true;
